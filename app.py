@@ -432,26 +432,145 @@ STOPWORDS = {
 }
 
 
-def search_transcripts(query: str, max_results: int | None = None, fuzzy: bool = False, threshold: float = 0.78, channel: str | None = None) -> dict:
-    q = normalize_text(query.strip())
-    if not q:
-        return {"query": query, "fuzzy": fuzzy, "threshold": threshold, "total_hits": 0, "files": [], "truncated": False}
-    terms = q.split()
-    results = []
-    total = 0
-    truncated = False
+VID_TAG_RE = re.compile(r"\[([A-Za-z0-9_-]{6,20})\]\.txt$")
 
+
+def sanitize_rel_transcript_path(raw_path: str) -> str | None:
+    if not raw_path or not isinstance(raw_path, str):
+        return None
+    clean_rel = os.path.normpath(raw_path.strip()).replace("\\", "/").lstrip("/")
+    if not clean_rel.endswith(".txt") or clean_rel.startswith("../") or "/../" in clean_rel or clean_rel == "..":
+        return None
+    abs_base = os.path.abspath(TRANSCRIPTS_DIR)
+    abs_full = os.path.abspath(os.path.join(TRANSCRIPTS_DIR, clean_rel.replace("/", os.sep)))
+    if not abs_full.startswith(abs_base + os.sep):
+        return None
+    return clean_rel
+
+
+def list_available_transcripts(channel: str | None = None) -> dict:
     target_dir = os.path.join(TRANSCRIPTS_DIR, sanitize_filename(channel)) if channel else TRANSCRIPTS_DIR
+    items = []
+    channel_counts = Counter()
 
-    txt_files = []
+    if os.path.exists(TRANSCRIPTS_DIR):
+        for root, dirs, files in os.walk(TRANSCRIPTS_DIR):
+            for f in files:
+                if f.endswith(".txt"):
+                    rel_all = os.path.relpath(os.path.join(root, f), TRANSCRIPTS_DIR).replace("\\", "/")
+                    ch_all = os.path.dirname(rel_all) or "Genel"
+                    channel_counts[ch_all] += 1
+
+    if os.path.exists(target_dir):
+        for root, dirs, files in os.walk(target_dir):
+            for f in files:
+                if not f.endswith(".txt"):
+                    continue
+                full_p = os.path.join(root, f)
+                rel_p = os.path.relpath(full_p, TRANSCRIPTS_DIR).replace("\\", "/")
+                ch_name = os.path.dirname(rel_p) or "Genel"
+                try:
+                    stat = os.stat(full_p)
+                    with open(full_p, "r", encoding="utf-8", errors="replace") as tf:
+                        head = tf.read(2500)
+                except OSError:
+                    continue
+
+                title_m = TITLE_RE.search(head)
+                link_m = LINK_RE.search(head)
+                vid_m = VID_TAG_RE.search(f)
+
+                fallback_title = re.sub(r"\s*\[[^\]]+\]\.txt$", "", f)
+                if fallback_title == f and f.endswith(".txt"):
+                    fallback_title = f[:-4]
+
+                title = title_m.group(1).strip() if title_m else fallback_title
+                link = link_m.group(1).strip() if link_m else None
+                vid_id = vid_m.group(1) if vid_m else None
+                if not vid_id and link and "v=" in link:
+                    vid_id = link.split("v=", 1)[1].split("&", 1)[0]
+
+                items.append({
+                    "file": rel_p,
+                    "channel": ch_name,
+                    "title": title,
+                    "video_id": vid_id,
+                    "link": link,
+                    "has_timestamps": has_timestamps(head),
+                    "size_bytes": stat.st_size,
+                    "mtime": stat.st_mtime,
+                })
+
+    items.sort(key=lambda x: (x["channel"].lower(), x["title"].lower()))
+    channels = [{"name": k, "count": v} for k, v in sorted(channel_counts.items(), key=lambda item: (-item[1], item[0].lower()))]
+
+    return {
+        "success": True,
+        "total_count": sum(channel_counts.values()),
+        "count": len(items),
+        "channels": channels,
+        "transcripts": items,
+    }
+
+
+def resolve_target_transcript_files(channel: str | None = None, selected_files: list[str] | None = None) -> tuple[list[tuple[str, str]], int]:
+    target_dir = os.path.join(TRANSCRIPTS_DIR, sanitize_filename(channel)) if channel else TRANSCRIPTS_DIR
+    all_files = []
     if os.path.exists(target_dir):
         for root, dirs, files in os.walk(target_dir):
             for f in files:
                 if f.endswith(".txt"):
-                    rel = os.path.relpath(os.path.join(root, f), TRANSCRIPTS_DIR).replace("\\", "/")
-                    txt_files.append((rel, os.path.join(root, f)))
+                    full_p = os.path.join(root, f)
+                    rel_p = os.path.relpath(full_p, TRANSCRIPTS_DIR).replace("\\", "/")
+                    all_files.append((rel_p, full_p))
+    all_files.sort(key=lambda x: x[0])
+    total_available = len(all_files)
 
-    txt_files.sort(key=lambda x: x[0])
+    if selected_files is None:
+        return all_files, total_available
+
+    allowed_rels = set()
+    for raw in selected_files:
+        clean_rel = sanitize_rel_transcript_path(raw)
+        if clean_rel:
+            allowed_rels.add(clean_rel)
+
+    # Eğer kullanıcı belirli dosyalar seçtiyse, kanal filtresi daraltması yüzünden seçili dosyalar kaybolmasın;
+    # ancak kanal da seçilmişse ve dosya diskte mevcutsa doğrudan çöz
+    if not channel:
+        filtered = [pair for pair in all_files if pair[0] in allowed_rels]
+    else:
+        filtered = [pair for pair in all_files if pair[0] in allowed_rels]
+
+    return filtered, total_available
+
+
+def search_transcripts(
+    query: str,
+    max_results: int | None = None,
+    fuzzy: bool = False,
+    threshold: float = 0.78,
+    channel: str | None = None,
+    selected_files: list[str] | None = None,
+) -> dict:
+    txt_files, total_available = resolve_target_transcript_files(channel=channel, selected_files=selected_files)
+    q = normalize_text(query.strip())
+    if not q:
+        return {
+            "query": query,
+            "fuzzy": fuzzy,
+            "threshold": threshold,
+            "total_hits": 0,
+            "files": [],
+            "truncated": False,
+            "searched_files_count": len(txt_files),
+            "total_available_files": total_available,
+            "filtered_by_selection": selected_files is not None,
+        }
+    terms = q.split()
+    results = []
+    total = 0
+    truncated = False
 
     for rel_path, full_path in txt_files:
         text = read_transcript_file(full_path)
@@ -519,33 +638,33 @@ def search_transcripts(query: str, max_results: int | None = None, fuzzy: bool =
         "threshold": threshold,
         "total_hits": total,
         "files": results,
-        "truncated": truncated
+        "truncated": truncated,
+        "searched_files_count": len(txt_files),
+        "total_available_files": total_available,
+        "filtered_by_selection": selected_files is not None,
     }
 
 
-def extract_word_pool(channel_name: str | None = None, top_n: int = 0) -> dict:
+def extract_word_pool(channel_name: str | None = None, top_n: int = 0, selected_files: list[str] | None = None) -> dict:
     counts = Counter()
     display_map = {}
 
-    target_dir = os.path.join(TRANSCRIPTS_DIR, sanitize_filename(channel_name)) if channel_name else TRANSCRIPTS_DIR
+    txt_files, total_available = resolve_target_transcript_files(channel=channel_name, selected_files=selected_files)
 
     total_words = 0
-    if os.path.exists(target_dir):
-        for root, dirs, files in os.walk(target_dir):
-            for f in files:
-                if f.endswith(".txt"):
-                    text = read_transcript_file(os.path.join(root, f))
-                    if not text:
-                        continue
-                    body = text.split("=" * 60, 1)[-1]
-                    tokens = re.findall(r"[a-zA-ZçğıöşüÇĞİÖŞÜ]{3,}", body)
-                    for tok in tokens:
-                        total_words += 1
-                        n = normalize_text(tok)
-                        if len(n) >= 3 and n not in STOPWORDS and not n.isdigit():
-                            counts[n] += 1
-                            if n not in display_map:
-                                display_map[n] = tok.capitalize()
+    for rel_path, full_path in txt_files:
+        text = read_transcript_file(full_path)
+        if not text:
+            continue
+        body = text.split("=" * 60, 1)[-1]
+        tokens = re.findall(r"[a-zA-ZçğıöşüÇĞİÖŞÜ]{3,}", body)
+        for tok in tokens:
+            total_words += 1
+            n = normalize_text(tok)
+            if len(n) >= 3 and n not in STOPWORDS and not n.isdigit():
+                counts[n] += 1
+                if n not in display_map:
+                    display_map[n] = tok.capitalize()
 
     words_list = []
     # top_n > 0 ise sınırlı, 0 veya None ise en az 2 kez geçen tüm anlamlı kelimeleri al
@@ -565,6 +684,9 @@ def extract_word_pool(channel_name: str | None = None, top_n: int = 0) -> dict:
         "channel": channel_name or "Tüm Kanallar",
         "total_words": total_words,
         "unique_keywords": len(counts),
+        "searched_files_count": len(txt_files),
+        "total_available_files": total_available,
+        "filtered_by_selection": selected_files is not None,
         "words": words_list
     }
 
@@ -683,24 +805,41 @@ class TranscriptServer(BaseHTTPRequestHandler):
             self.send_json({"success": True, "file": clean_rel, "text": text, "has_timestamps": has_timestamps(text)})
             return
 
+        elif path == "/api/transcripts":
+            channel = parse_qs(parsed.query).get("channel", [""])[0].strip() or None
+            self.send_json(list_available_transcripts(channel=channel))
+            return
+
         elif path == "/api/search":
-            query = parse_qs(parsed.query).get("q", [""])[0]
-            fuzzy = parse_qs(parsed.query).get("fuzzy", ["0"])[0].lower() in ("1", "true", "yes")
+            qs = parse_qs(parsed.query)
+            query = qs.get("q", [""])[0]
+            fuzzy = qs.get("fuzzy", ["0"])[0].lower() in ("1", "true", "yes")
             try:
-                threshold = float(parse_qs(parsed.query).get("threshold", ["0.78"])[0])
+                threshold = float(qs.get("threshold", ["0.78"])[0])
             except ValueError:
                 threshold = 0.78
-            channel = parse_qs(parsed.query).get("channel", [""])[0]
-            raw_limit = parse_qs(parsed.query).get("limit", ["0"])[0]
+            channel = qs.get("channel", [""])[0]
+            raw_limit = qs.get("limit", ["0"])[0]
             try:
                 max_results = int(raw_limit) if int(raw_limit) > 0 else None
             except ValueError:
                 max_results = None
+            selected_files = qs.get("files") if "files" in qs else None
 
             if len(query.strip()) < 2:
                 self.send_json({"success": False, "error": "En az 2 karakter girin."}, status=400)
                 return
-            self.send_json({"success": True, **search_transcripts(query, max_results=max_results, fuzzy=fuzzy, threshold=threshold, channel=channel)})
+            self.send_json({
+                "success": True,
+                **search_transcripts(
+                    query,
+                    max_results=max_results,
+                    fuzzy=fuzzy,
+                    threshold=threshold,
+                    channel=channel,
+                    selected_files=selected_files,
+                ),
+            })
             return
 
         elif path == "/api/word-pool":
@@ -1086,6 +1225,54 @@ class TranscriptServer(BaseHTTPRequestHandler):
                 })
             except Exception as e:
                 self.send_json({"success": False, "error": f"Kesit indirme hatası: {str(e)}"}, status=500)
+            return
+
+        elif path == "/api/search":
+            query = str(payload.get("q", "")).strip()
+            fuzzy = bool(payload.get("fuzzy", False))
+            try:
+                threshold = float(payload.get("threshold", 0.78))
+            except (ValueError, TypeError):
+                threshold = 0.78
+            channel = str(payload.get("channel", "")).strip() or None
+            try:
+                raw_lim = int(payload.get("limit", 0))
+                max_results = raw_lim if raw_lim > 0 else None
+            except (ValueError, TypeError):
+                max_results = None
+
+            raw_files = payload.get("files", None)
+            selected_files = [str(f) for f in raw_files] if isinstance(raw_files, list) else None
+
+            if len(query) < 2:
+                self.send_json({"success": False, "error": "En az 2 karakter girin."}, status=400)
+                return
+            if selected_files is not None and len(selected_files) == 0:
+                self.send_json({"success": False, "error": "Arama kapsamı için lütfen en az bir transkript seçin."}, status=400)
+                return
+
+            self.send_json({
+                "success": True,
+                **search_transcripts(
+                    query,
+                    max_results=max_results,
+                    fuzzy=fuzzy,
+                    threshold=threshold,
+                    channel=channel,
+                    selected_files=selected_files,
+                ),
+            })
+            return
+
+        elif path == "/api/word-pool":
+            channel = str(payload.get("channel", "")).strip() or None
+            try:
+                limit = int(payload.get("limit", 0))
+            except (ValueError, TypeError):
+                limit = 0
+            raw_files = payload.get("files", None)
+            selected_files = [str(f) for f in raw_files] if isinstance(raw_files, list) else None
+            self.send_json(extract_word_pool(channel_name=channel, top_n=limit, selected_files=selected_files))
             return
 
         elif path == "/api/delete-clip":

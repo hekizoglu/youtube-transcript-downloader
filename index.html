@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="tr" class="dark">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -27,14 +28,35 @@
     }
   </script>
   <style>
-    ::-webkit-scrollbar { width: 8px; height: 8px; }
-    ::-webkit-scrollbar-track { background: #090d16; }
-    ::-webkit-scrollbar-thumb { background: #1e293b; border-radius: 4px; }
-    ::-webkit-scrollbar-thumb:hover { background: #334155; }
-    mark { background: #f59e0b; color: #000; border-radius: 2px; padding: 0 2px; }
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #090d16;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+
+    mark {
+      background: #f59e0b;
+      color: #000;
+      border-radius: 2px;
+      padding: 0 2px;
+    }
   </style>
 </head>
-<body class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased selection:bg-indigo-500 selection:text-white flex flex-col justify-between">
+
+<body
+  class="bg-slate-950 text-slate-100 min-h-screen font-sans antialiased selection:bg-indigo-500 selection:text-white flex flex-col justify-between">
 
   <!-- Toast Bildirim Konteyneri -->
   <div id="toastContainer" class="fixed top-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
@@ -44,24 +66,32 @@
     <header class="border-b border-slate-800 bg-slate-900/80 backdrop-blur sticky top-0 z-40">
       <div class="max-w-7xl mx-auto px-4 h-16 flex items-center justify-between">
         <div class="flex items-center space-x-3">
-          <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-red-600 via-rose-600 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
+          <div
+            class="w-10 h-10 rounded-xl bg-gradient-to-tr from-red-600 via-rose-600 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-indigo-500/20">
             <i class="fa-brands fa-youtube text-xl"></i>
           </div>
           <div>
             <h1 class="font-bold text-base sm:text-lg leading-tight flex items-center gap-2">
               YouTube Transkript İndirici
-              <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">v2.3 Video Kesit</span>
+              <span
+                class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">v2.3
+                Video Kesit</span>
             </h1>
-            <p class="text-xs text-slate-400">Tüm Videolar & Canlı Yayınlar, Akıllı Arama & Yüksek Çözünürlüklü Video Kesit İndirme</p>
+            <p class="text-xs text-slate-400">Tüm Videolar & Canlı Yayınlar, Akıllı Arama & Yüksek Çözünürlüklü Video
+              Kesit İndirme</p>
           </div>
         </div>
 
         <div class="flex items-center space-x-2 sm:space-x-3">
-          <button onclick="openFolder()" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-200 transition flex items-center gap-2 border border-slate-700/80 shadow-sm" title="İndirilen TXT dosyalarının klasörünü aç">
+          <button onclick="openFolder()"
+            class="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-800/90 hover:bg-slate-700 text-slate-200 transition flex items-center gap-2 border border-slate-700/80 shadow-sm"
+            title="İndirilen TXT dosyalarının klasörünü aç">
             <i class="fa-regular fa-folder-open text-amber-400"></i>
             <span class="hidden sm:inline">Transkript Klasörü</span>
           </button>
-          <button onclick="downloadZip()" class="px-3 py-1.5 rounded-xl text-xs font-medium bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 transition flex items-center gap-2 shadow-sm" title="Tüm transkriptleri tek zip olarak indir">
+          <button onclick="downloadZip()"
+            class="px-3 py-1.5 rounded-xl text-xs font-medium bg-emerald-600/20 hover:bg-emerald-600/30 text-emerald-300 border border-emerald-500/30 transition flex items-center gap-2 shadow-sm"
+            title="Tüm transkriptleri tek zip olarak indir">
             <i class="fa-solid fa-file-zipper text-emerald-400"></i>
             <span class="hidden sm:inline">Tümünü ZIP İndir</span>
           </button>
@@ -69,557 +99,802 @@
       </div>
 
       <!-- Ana Gezinme Sekmeleri (Sayfa Değiştirici) -->
-      <div class="max-w-7xl mx-auto px-4 border-t border-slate-800/80 flex items-center gap-1 sm:gap-2 overflow-x-auto py-2">
-        <button id="navTabScanner" onclick="switchMainTab('scanner')" class="nav-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-indigo-600 text-white shadow-md shadow-indigo-600/20 shrink-0">
+      <div
+        class="max-w-7xl mx-auto px-4 border-t border-slate-800/80 flex items-center gap-1 sm:gap-2 overflow-x-auto py-2">
+        <button id="navTabScanner" onclick="switchMainTab('scanner')"
+          class="nav-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-indigo-600 text-white shadow-md shadow-indigo-600/20 shrink-0">
           <i class="fa-solid fa-list-check"></i>
           <span>1. Kanal Transkriptleri</span>
         </button>
-        <button id="navTabSearch" onclick="switchMainTab('search')" class="nav-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-slate-400 hover:text-white hover:bg-slate-800/80 shrink-0">
+        <button id="navTabSearch" onclick="switchMainTab('search')"
+          class="nav-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-slate-400 hover:text-white hover:bg-slate-800/80 shrink-0">
           <i class="fa-solid fa-magnifying-glass-chart text-indigo-400"></i>
           <span>2. Transkriptlerde Ara & Kesit Çıkar</span>
         </button>
-        <button id="navTabWordPool" onclick="switchMainTab('wordpool')" class="nav-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-slate-400 hover:text-white hover:bg-slate-800/80 shrink-0">
+        <button id="navTabWordPool" onclick="switchMainTab('wordpool')"
+          class="nav-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-slate-400 hover:text-white hover:bg-slate-800/80 shrink-0">
           <i class="fa-solid fa-cloud text-purple-400"></i>
           <span>3. Kelime Havuzu</span>
         </button>
-        <button id="navTabClips" onclick="switchMainTab('clips')" class="nav-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-slate-400 hover:text-white hover:bg-slate-800/80 shrink-0">
+        <button id="navTabClips" onclick="switchMainTab('clips')"
+          class="nav-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 text-slate-400 hover:text-white hover:bg-slate-800/80 shrink-0">
           <i class="fa-solid fa-scissors text-rose-400"></i>
           <span>4. Kesitler Galerisi & İndirilenler</span>
-          <span id="clipsCountBadge" class="hidden text-[10px] px-1.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">0</span>
+          <span id="clipsCountBadge"
+            class="hidden text-[10px] px-1.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 border border-rose-500/30">0</span>
         </button>
       </div>
-      </div>
-    </header>
+  </div>
+  </header>
 
-    <!-- Ana İçerik -->
-    <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
+  <!-- Ana İçerik -->
+  <main class="max-w-7xl mx-auto px-4 py-6 space-y-6">
 
-      <!-- ========================================== -->
-      <!-- BÖLÜM 1: KANAL TARAMA VE TRANSKRİPT İNDİRME -->
-      <!-- ========================================== -->
-      <div id="sectionScanner" class="tab-content space-y-6">
-        <!-- 1. Adım: Arama ve Yapılandırma Kartı -->
-        <section class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 shadow-xl relative overflow-hidden">
-          <div class="absolute -top-20 -right-20 w-80 h-80 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none"></div>
+    <!-- ========================================== -->
+    <!-- BÖLÜM 1: KANAL TARAMA VE TRANSKRİPT İNDİRME -->
+    <!-- ========================================== -->
+    <div id="sectionScanner" class="tab-content space-y-6">
+      <!-- 1. Adım: Arama ve Yapılandırma Kartı -->
+      <section class="bg-slate-900/70 border border-slate-800 rounded-2xl p-6 shadow-xl relative overflow-hidden">
+        <div class="absolute -top-20 -right-20 w-80 h-80 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none">
+        </div>
 
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
-            
-            <!-- URL Girişi -->
-            <div class="lg:col-span-6 space-y-2">
-              <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider">
-                <i class="fa-solid fa-link text-indigo-400 mr-1"></i> YouTube Kanalı, Oynatma Listesi veya Video Linki
-              </label>
-              <div class="relative">
-                <input type="text" id="urlInput" value="@kemalpasabelediyesi" placeholder="Örn: @kemalpasabelediyesi veya https://www.youtube.com/..." 
-                  class="w-full bg-slate-950/90 border border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition pl-10 pr-20 shadow-inner">
-                <i class="fa-brands fa-youtube absolute left-3.5 top-3.5 text-slate-500"></i>
-                <button onclick="clearUrl()" class="absolute right-2.5 top-2.5 px-2 py-1 text-xs text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition">
-                  Temizle
-                </button>
-              </div>
-              <!-- Hızlı Örnekler -->
-              <div class="flex flex-wrap items-center gap-1.5 text-xs text-slate-400 pt-1">
-                <span class="text-slate-500">Örnekler:</span>
-                <button onclick="setUrl('@kemalpasabelediyesi')" class="hover:text-indigo-300 underline decoration-dotted text-slate-300 bg-slate-800/60 px-2 py-0.5 rounded">@kemalpasabelediyesi (99 Video)</button>
-                <button onclick="setUrl('https://www.youtube.com/watch?v=rcvNmvVbfNs')" class="hover:text-indigo-300 underline decoration-dotted text-slate-300 bg-slate-800/60 px-2 py-0.5 rounded">Tek Video</button>
-                <button onclick="setUrl('@BarisOzcan')" class="hover:text-indigo-300 underline decoration-dotted text-slate-300 bg-slate-800/60 px-2 py-0.5 rounded">@BarisOzcan</button>
-              </div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-end">
+
+          <!-- URL Girişi -->
+          <div class="lg:col-span-6 space-y-2">
+            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider">
+              <i class="fa-solid fa-link text-indigo-400 mr-1"></i> YouTube Kanalı, Oynatma Listesi veya Video Linki
+            </label>
+            <div class="relative">
+              <input type="text" id="urlInput" value="@kemalpasabelediyesi"
+                placeholder="Örn: @kemalpasabelediyesi veya https://www.youtube.com/..."
+                class="w-full bg-slate-950/90 border border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition pl-10 pr-20 shadow-inner">
+              <i class="fa-brands fa-youtube absolute left-3.5 top-3.5 text-slate-500"></i>
+              <button onclick="clearUrl()"
+                class="absolute right-2.5 top-2.5 px-2 py-1 text-xs text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition">
+                Temizle
+              </button>
             </div>
-
-            <!-- Dil Tercihleri -->
-            <div class="lg:col-span-3 space-y-2">
-              <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider">
-                <i class="fa-solid fa-language text-indigo-400 mr-1"></i> Altyazı Dilleri (Sırayla Aranır)
-              </label>
-              <input type="text" id="langsInput" value="tr,en" placeholder="tr,en,de"
-                class="w-full bg-slate-950/90 border border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 rounded-xl px-4 py-3 text-sm text-white outline-none transition shadow-inner">
-              <div class="flex items-center gap-1.5 pt-1">
-                <button onclick="setLang('tr,en')" class="text-[11px] px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition">TR + EN</button>
-                <button onclick="setLang('tr')" class="text-[11px] px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition">Sadece TR</button>
-                <button onclick="setLang('en')" class="text-[11px] px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition">Sadece EN</button>
-              </div>
+            <!-- Hızlı Örnekler -->
+            <div class="flex flex-wrap items-center gap-1.5 text-xs text-slate-400 pt-1">
+              <span class="text-slate-500">Örnekler:</span>
+              <button onclick="setUrl('@kemalpasabelediyesi')"
+                class="hover:text-indigo-300 underline decoration-dotted text-slate-300 bg-slate-800/60 px-2 py-0.5 rounded">@kemalpasabelediyesi
+                (99 Video)</button>
+              <button onclick="setUrl('https://www.youtube.com/watch?v=rcvNmvVbfNs')"
+                class="hover:text-indigo-300 underline decoration-dotted text-slate-300 bg-slate-800/60 px-2 py-0.5 rounded">Tek
+                Video</button>
+              <button onclick="setUrl('@BarisOzcan')"
+                class="hover:text-indigo-300 underline decoration-dotted text-slate-300 bg-slate-800/60 px-2 py-0.5 rounded">@BarisOzcan</button>
             </div>
+          </div>
 
-            <!-- Format Tercihi & Tara Butonu -->
-            <div class="lg:col-span-3 flex flex-col gap-2">
-              <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
-                <span>Zaman Damgası:</span>
-                <label class="inline-flex items-center cursor-pointer">
-                  <input type="checkbox" id="timestampsCheckbox" class="sr-only peer" checked>
-                  <div class="w-8 h-4 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-emerald-500"></div>
-                  <span class="ml-2 text-xs font-semibold text-emerald-400" id="timestampLabel">⏱️ Zaman Damgalı</span>
-                </label>
-              </div>
-              <button id="scanBtn" onclick="startScan()" 
-                class="w-full bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] text-white font-semibold py-3 px-4 rounded-xl shadow-lg shadow-indigo-600/30 transition flex items-center justify-center gap-2">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <span>Tüm Videoları Bul</span>
+          <!-- Dil Tercihleri -->
+          <div class="lg:col-span-3 space-y-2">
+            <label class="block text-xs font-semibold text-slate-300 uppercase tracking-wider">
+              <i class="fa-solid fa-language text-indigo-400 mr-1"></i> Altyazı Dilleri (Sırayla Aranır)
+            </label>
+            <input type="text" id="langsInput" value="tr,en" placeholder="tr,en,de"
+              class="w-full bg-slate-950/90 border border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 rounded-xl px-4 py-3 text-sm text-white outline-none transition shadow-inner">
+            <div class="flex items-center gap-1.5 pt-1">
+              <button onclick="setLang('tr,en')"
+                class="text-[11px] px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition">TR
+                + EN</button>
+              <button onclick="setLang('tr')"
+                class="text-[11px] px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition">Sadece
+                TR</button>
+              <button onclick="setLang('en')"
+                class="text-[11px] px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 transition">Sadece
+                EN</button>
+            </div>
+          </div>
+
+          <!-- Format Tercihi & Tara Butonu -->
+          <div class="lg:col-span-3 flex flex-col gap-2">
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-1">
+              <span>Zaman Damgası:</span>
+              <label class="inline-flex items-center cursor-pointer">
+                <input type="checkbox" id="timestampsCheckbox" class="sr-only peer" checked>
+                <div
+                  class="w-8 h-4 bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-3 after:w-3 after:transition-all peer-checked:bg-emerald-500">
+                </div>
+                <span class="ml-2 text-xs font-semibold text-emerald-400" id="timestampLabel">⏱️ Zaman Damgalı</span>
+              </label>
+            </div>
+            <button id="scanBtn" onclick="startScan()"
+              class="w-full bg-indigo-600 hover:bg-indigo-500 active:scale-[0.98] text-white font-semibold py-3 px-4 rounded-xl shadow-lg shadow-indigo-600/30 transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <span>Tüm Videoları Bul</span>
+            </button>
+          </div>
+
+        </div>
+      </section>
+
+    </div>
+    <!-- Tablo Sonu -->
+    </div>
+    <!-- BÖLÜM 1 SONU -->
+
+    <!-- ========================================== -->
+    <!-- BÖLÜM 2: TRANSKRİPTLERDE ARAMA VE KESİTLER -->
+    <!-- ========================================== -->
+    <div id="sectionSearch" class="tab-content hidden space-y-6">
+      <section class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-5">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-magnifying-glass-chart"></i>
+            </div>
+            <div>
+              <h2 class="text-base font-bold text-slate-100 flex items-center gap-2">
+                Transkriptlerde Arama & Video Kesit Çıkarıcı
+                <span
+                  class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">HD
+                  / 4K MP4</span>
+              </h2>
+              <p class="text-xs text-slate-400">İster tüm arşivde, ister sadece seçtiğiniz belirli transkriptlerde tam metin veya benzerlik (fuzzy) araması yapın.</p>
+            </div>
+          </div>
+
+          <!-- Arama Kapsamı Mod Seçici (Tümü vs Belirli Transkriptler) -->
+          <div class="flex flex-wrap items-center gap-2">
+            <div class="inline-flex items-center bg-slate-950 p-1 rounded-xl border border-slate-800">
+              <button id="scopeModeAllBtn" onclick="setSearchScopeMode('all')"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 bg-indigo-600 text-white shadow-sm">
+                <i class="fa-solid fa-globe text-[11px]"></i>
+                <span>Tüm Transkriptler</span>
+                <span id="scopeAllCountBadge" class="text-[10px] px-1.5 py-0.2 rounded-full bg-white/20 font-mono">0</span>
+              </button>
+              <button id="scopeModeSelectedBtn" onclick="setSearchScopeMode('selected', true)"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-slate-400 hover:text-white">
+                <i class="fa-solid fa-filter text-[11px]"></i>
+                <span>Belirli Transkriptler</span>
+                <span id="scopeSelectedCountBadge" class="text-[10px] px-1.5 py-0.2 rounded-full bg-slate-800 text-slate-300 font-mono">0</span>
               </button>
             </div>
 
+            <button id="toggleScopeDrawerBtn" onclick="toggleScopeDrawer()"
+              class="px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition flex items-center gap-1.5 shadow-sm"
+              title="Arama yapılacak transkriptleri tek tek veya filtreleyerek seçin">
+              <i class="fa-solid fa-list-check text-amber-400"></i>
+              <span id="toggleScopeDrawerText">Transkript Seç</span>
+              <i id="toggleScopeDrawerChevron" class="fa-solid fa-chevron-down text-[10px] text-slate-400 transition-transform"></i>
+            </button>
           </div>
-        </section>
-
         </div>
-        <!-- Tablo Sonu -->
-      </div>
-      <!-- BÖLÜM 1 SONU -->
 
-      <!-- ========================================== -->
-      <!-- BÖLÜM 2: TRANSKRİPTLERDE ARAMA VE KESİTLER -->
-      <!-- ========================================== -->
-      <div id="sectionSearch" class="tab-content hidden space-y-6">
-        <section class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-lg">
-                <i class="fa-solid fa-magnifying-glass-chart"></i>
-              </div>
-              <div>
-                <h2 class="text-base font-bold text-slate-100 flex items-center gap-2">
-                  Transkriptlerde Arama & Video Kesit Çıkarıcı
-                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">HD / 4K MP4</span>
-                </h2>
-                <p class="text-xs text-slate-400">İndirilen tüm transkriptlerde tam metin ve benzerlik (fuzzy) araması yapın, çıkan sonuçları tek tek veya toplu olarak indirin.</p>
-              </div>
-            </div>
-          </div>
+        <!-- Açılır / Kapanır Transkript Seçim Paneli -->
+        <div id="transcriptScopeDrawer" class="hidden bg-slate-950/90 border border-indigo-500/30 rounded-2xl p-4 space-y-3.5 shadow-inner">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+            <div class="flex flex-wrap items-center gap-2 flex-1">
+              <!-- Kanal Filtresi -->
+              <select id="searchChannelSelect" onchange="onSearchChannelChange()"
+                class="bg-slate-900 border border-slate-700 rounded-xl px-3 py-2 text-xs text-slate-200 outline-none focus:border-indigo-500">
+                <option value="">Tüm Kanallar</option>
+              </select>
 
-          <!-- Arama Giriş Alanı -->
-          <div class="space-y-3">
-            <div class="flex flex-col sm:flex-row gap-2">
-              <div class="relative flex-1">
-                <input type="text" id="globalSearchInput" placeholder="Örn: armutlu, imar planı, bütçe, ulucak..."
-                  onkeydown="if(event.key==='Enter') runGlobalSearch()"
-                  class="w-full bg-slate-950/90 border border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition pl-10 pr-10 shadow-inner">
-                <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-500 text-sm"></i>
-                <button onclick="document.getElementById('globalSearchInput').value=''; document.getElementById('globalSearchInput').focus();" class="absolute right-3 top-3 text-slate-500 hover:text-slate-300 text-xs" title="Arama kutusunu temizle">
+              <!-- Başlık İçi Hızlı Filtre -->
+              <div class="relative flex-1 min-w-[220px]">
+                <input type="text" id="scopeFilterInput" oninput="renderScopeTranscriptList()"
+                  placeholder="Transkript başlığında filtrele (örn: 2026, Ekim, Olağanüstü...)"
+                  class="w-full bg-slate-900 border border-slate-700 focus:border-indigo-500 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none pl-8 pr-8">
+                <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2.5 text-slate-500 text-xs"></i>
+                <button id="clearScopeFilterBtn" onclick="clearScopeFilter()"
+                  class="hidden absolute right-2 top-2 text-slate-500 hover:text-slate-200 text-xs px-1">
                   <i class="fa-solid fa-circle-xmark"></i>
                 </button>
               </div>
-              <button id="globalSearchBtn" onclick="runGlobalSearch()" class="bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white text-sm font-semibold px-6 py-3 rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/20">
-                <i class="fa-solid fa-magnifying-glass"></i>
-                <span>Ara</span>
-              </button>
             </div>
 
-            <!-- Gelişmiş / Benzerlik (Fuzzy) Arama Ayarları Barı -->
-            <div class="flex flex-wrap items-center justify-between gap-3 p-3 bg-slate-950/60 border border-slate-800/80 rounded-xl text-xs">
-              <div class="flex flex-wrap items-center gap-4">
-                <!-- Benzerlik Seçeneği Toggle -->
-                <label class="flex items-center gap-2 cursor-pointer select-none text-slate-300 font-medium">
-                  <input type="checkbox" id="fuzzySearchCheckbox" class="w-4 h-4 rounded text-indigo-600 bg-slate-900 border-slate-700 focus:ring-0 cursor-pointer">
-                  <span class="flex items-center gap-1.5">
-                    <i class="fa-solid fa-wand-magic-sparkles text-purple-400"></i>
-                    <span>Benzerlik Araması (Fuzzy)</span>
-                  </span>
-                </label>
+            <!-- Toplu Seçim Butonları -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button onclick="selectFilteredScopeTranscripts(true)"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition flex items-center gap-1 shadow-sm"
+                title="Sadece listede görünen (filtrelenen) transkriptleri seçer, diğerlerini kaldırır">
+                <i class="fa-solid fa-check-double text-[10px]"></i>
+                <span id="btnScopeSelectOnlyFiltered">Sadece Görünenleri Seç</span>
+              </button>
+              <button onclick="selectFilteredScopeTranscripts(false)"
+                class="px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition flex items-center gap-1"
+                title="Mevcut seçimi bozmadan listede görünenleri de seçime ekler">
+                <i class="fa-solid fa-plus text-[10px]"></i>
+                <span>Görünenleri Ekle</span>
+              </button>
+              <button onclick="selectAllScopeTranscripts(true)"
+                class="px-2.5 py-1.5 rounded-lg text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition">
+                Tümü
+              </button>
+              <button onclick="selectAllScopeTranscripts(false)"
+                class="px-2.5 py-1.5 rounded-lg text-xs bg-slate-800 hover:bg-slate-700 text-rose-300 border border-slate-700 transition">
+                Temizle
+              </button>
+              <button onclick="loadAvailableTranscripts(true)"
+                class="p-1.5 rounded-lg text-xs bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white border border-slate-700 transition"
+                title="Diskteki transkript listesini yenile">
+                <i class="fa-solid fa-arrows-rotate"></i>
+              </button>
+            </div>
+          </div>
 
-                <!-- Tolerans Seçimi -->
-                <div id="fuzzyOptions" class="flex items-center gap-1.5 text-slate-400">
-                  <span class="text-[11px]">Tolerans:</span>
-                  <select id="fuzzyThresholdSelect" class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white outline-none focus:border-indigo-500">
-                    <option value="0.72">Geniş (%72)</option>
-                    <option value="0.78" selected>Dengeli (%78 - Önerilen)</option>
-                    <option value="0.85">Yakın (%85)</option>
-                  </select>
-                </div>
+          <!-- Otomatik Hızlı Filtre Etiketleri (Yıllar / Özel Etiketler) -->
+          <div id="scopeQuickChips" class="flex flex-wrap items-center gap-1.5 text-[11px]"></div>
 
-                <!-- Kesit Video Ayarları -->
-                <div class="flex items-center gap-2 pl-2 border-l border-slate-800 text-slate-400">
-                  <span class="text-[11px] font-semibold text-rose-300 flex items-center gap-1"><i class="fa-solid fa-scissors"></i> Kesit Payı:</span>
-                  <label class="flex items-center gap-1 text-[11px]" title="Kelimenin söylendiği andan kaç saniye öncesi eklensin">
-                    <span>Önce:</span>
-                    <input type="number" id="clipPadBefore" value="10" min="0" max="120" class="w-12 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-xs text-white text-center outline-none focus:border-rose-500">
-                    <span>sn</span>
-                  </label>
-                  <label class="flex items-center gap-1 text-[11px]" title="Kelimenin söylendiği andan kaç saniye sonrası eklensin">
-                    <span>Sonra:</span>
-                    <input type="number" id="clipPadAfter" value="25" min="5" max="300" class="w-12 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-xs text-white text-center outline-none focus:border-rose-500">
-                    <span>sn</span>
-                  </label>
-                </div>
+          <!-- Seçilebilir Transkript Listesi -->
+          <div id="scopeTranscriptList"
+            class="max-h-64 overflow-y-auto divide-y divide-slate-800/70 border border-slate-800 rounded-xl bg-slate-900/50">
+            <div class="p-4 text-xs text-slate-500 text-center">Transkriptler yükleniyor...</div>
+          </div>
 
-                <!-- İpucu Rozeti -->
-                <span class="hidden md:inline-flex items-center gap-1 text-[11px] text-slate-400">
-                  <i class="fa-regular fa-circle-question text-indigo-400"></i>
-                  Örn: <code class="text-indigo-300 font-mono bg-slate-900 px-1 rounded">armutli</code> yazsanız da <strong class="text-emerald-400">Armutlu</strong> bulunur!
+          <!-- Panel Alt Durum Çubuğu -->
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 pt-1">
+            <span id="scopeDrawerStatusText">0 transkript seçili</span>
+            <div class="flex items-center gap-2">
+              <button onclick="toggleScopeDrawer(false)"
+                class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-medium transition">
+                Paneli Daralt
+              </button>
+              <button onclick="applyScopeAndFocusSearch()"
+                class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-semibold transition flex items-center gap-1.5 shadow-sm">
+                <i class="fa-solid fa-check"></i>
+                <span>Seçimi Uygula & Ara</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Aktif Seçili Transkript Özeti Çubuğu (Belirli mod aktifken her zaman görünür) -->
+        <div id="activeSelectionSummaryBar"
+          class="hidden flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 px-3.5 py-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs">
+          <div class="flex flex-wrap items-center gap-1.5 flex-1 min-w-0" id="activeSelectionChipsContainer">
+            <!-- Seçili transkript rozetleri JS ile doldurulur -->
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button onclick="toggleScopeDrawer(true)"
+              class="px-2.5 py-1 rounded-lg bg-slate-900/90 hover:bg-slate-800 text-amber-300 border border-amber-500/30 font-semibold transition">
+              Seçimi Düzenle
+            </button>
+            <button onclick="setSearchScopeMode('all')"
+              class="px-2.5 py-1 rounded-lg bg-slate-900/90 hover:bg-slate-800 text-slate-300 hover:text-white border border-slate-700 transition"
+              title="Filtreyi kaldır ve tüm transkriptlerde ara">
+              Tümünde Ara
+            </button>
+          </div>
+        </div>
+
+        <!-- Arama Giriş Alanı -->
+        <div class="space-y-3">
+          <div class="flex flex-col sm:flex-row gap-2">
+            <div class="relative flex-1">
+              <input type="text" id="globalSearchInput" placeholder="Örn: armutlu, imar planı, bütçe, ulucak..."
+                onkeydown="if(event.key==='Enter') runGlobalSearch()"
+                class="w-full bg-slate-950/90 border border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition pl-10 pr-10 shadow-inner">
+              <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-500 text-sm"></i>
+              <button
+                onclick="document.getElementById('globalSearchInput').value=''; document.getElementById('globalSearchInput').focus();"
+                class="absolute right-3 top-3 text-slate-500 hover:text-slate-300 text-xs"
+                title="Arama kutusunu temizle">
+                <i class="fa-solid fa-circle-xmark"></i>
+              </button>
+            </div>
+            <button id="globalSearchBtn" onclick="runGlobalSearch()"
+              class="bg-indigo-600 hover:bg-indigo-500 active:scale-95 text-white text-sm font-semibold px-6 py-3 rounded-xl transition flex items-center justify-center gap-2 shadow-lg shadow-indigo-600/20">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <span>Ara</span>
+            </button>
+          </div>
+
+          <!-- Gelişmiş / Benzerlik (Fuzzy) Arama Ayarları Barı -->
+          <div
+            class="flex flex-wrap items-center justify-between gap-3 p-3 bg-slate-950/60 border border-slate-800/80 rounded-xl text-xs">
+            <div class="flex flex-wrap items-center gap-4">
+              <!-- Benzerlik Seçeneği Toggle -->
+              <label class="flex items-center gap-2 cursor-pointer select-none text-slate-300 font-medium">
+                <input type="checkbox" id="fuzzySearchCheckbox"
+                  class="w-4 h-4 rounded text-indigo-600 bg-slate-900 border-slate-700 focus:ring-0 cursor-pointer">
+                <span class="flex items-center gap-1.5">
+                  <i class="fa-solid fa-wand-magic-sparkles text-purple-400"></i>
+                  <span>Benzerlik Araması (Fuzzy)</span>
                 </span>
+              </label>
+
+              <!-- Tolerans Seçimi -->
+              <div id="fuzzyOptions" class="flex items-center gap-1.5 text-slate-400">
+                <span class="text-[11px]">Tolerans:</span>
+                <select id="fuzzyThresholdSelect"
+                  class="bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-white outline-none focus:border-indigo-500">
+                  <option value="0.72">Geniş (%72)</option>
+                  <option value="0.78" selected>Dengeli (%78 - Önerilen)</option>
+                  <option value="0.85">Yakın (%85)</option>
+                </select>
               </div>
 
-              <!-- Toplu Kesit İndirme Butonu -->
-              <div class="flex items-center gap-2">
-                <button id="btnDownloadAllHits" onclick="downloadAllSearchClips()" class="hidden px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-semibold transition flex items-center gap-2 shadow-lg shadow-rose-600/20 text-xs">
-                  <i class="fa-solid fa-file-video"></i>
-                  <span id="btnDownloadAllHitsText">Tüm Eşleşen Kesitleri Toplu İndir</span>
-                </button>
+              <!-- Kesit Video Ayarları -->
+              <div class="flex items-center gap-2 pl-2 border-l border-slate-800 text-slate-400">
+                <span class="text-[11px] font-semibold text-rose-300 flex items-center gap-1"><i
+                    class="fa-solid fa-scissors"></i> Kesit Payı:</span>
+                <label class="flex items-center gap-1 text-[11px]"
+                  title="Kelimenin söylendiği andan kaç saniye öncesi eklensin">
+                  <span>Önce:</span>
+                  <input type="number" id="clipPadBefore" value="10" min="0" max="120"
+                    class="w-12 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-xs text-white text-center outline-none focus:border-rose-500">
+                  <span>sn</span>
+                </label>
+                <label class="flex items-center gap-1 text-[11px]"
+                  title="Kelimenin söylendiği andan kaç saniye sonrası eklensin">
+                  <span>Sonra:</span>
+                  <input type="number" id="clipPadAfter" value="25" min="5" max="300"
+                    class="w-12 bg-slate-900 border border-slate-700 rounded px-1.5 py-0.5 text-xs text-white text-center outline-none focus:border-rose-500">
+                  <span>sn</span>
+                </label>
               </div>
+
+              <!-- İpucu Rozeti -->
+              <span class="hidden md:inline-flex items-center gap-1 text-[11px] text-slate-400">
+                <i class="fa-regular fa-circle-question text-indigo-400"></i>
+                Örn: <code class="text-indigo-300 font-mono bg-slate-900 px-1 rounded">armutli</code> yazsanız da
+                <strong class="text-emerald-400">Armutlu</strong> bulunur!
+              </span>
             </div>
-          </div>
 
-          <!-- Sonuç Özeti & Sonuç Listesi -->
-          <div id="globalSearchSummary" class="text-xs text-slate-400 font-medium"></div>
-          <div id="globalSearchResults" class="space-y-3 max-h-[60vh] overflow-y-auto pr-1"></div>
-        </section>
-      </div>
-      <!-- BÖLÜM 2 SONU -->
-
-      <!-- ========================================== -->
-      <!-- BÖLÜM 3: GÖRSEL KELİME HAVUZU -->
-      <!-- ========================================== -->
-      <div id="sectionWordPool" class="tab-content hidden space-y-6">
-        <section class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-lg">
-                <i class="fa-solid fa-cloud"></i>
-              </div>
-              <div>
-                <h2 class="text-base font-bold text-slate-100 flex items-center gap-2">
-                  Görsel Kelime Havuzu & İstatistikler
-                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/20">%100 Yerel / Sıfır Maliyet</span>
-                </h2>
-                <p class="text-xs text-slate-400">Transkriptlerde en çok tekrarlanan anahtar kelimeler. Tıklayarak anında tüm meclis toplantılarındaki geçtiği yerleri inceleyebilirsiniz.</p>
-              </div>
-            </div>
-
+            <!-- Toplu Kesit İndirme Butonu -->
             <div class="flex items-center gap-2">
-              <input type="text" id="wordPoolFilterInput" oninput="filterWordPoolTags()" placeholder="Havuzda kelime ara..." 
-                class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none focus:border-purple-500 w-48 sm:w-64">
-              <button onclick="loadWordPool(true)" class="p-2 text-xs text-slate-400 hover:text-white bg-slate-800 rounded-xl transition border border-slate-700" title="Yenile">
-                <i class="fa-solid fa-arrows-rotate"></i>
+              <button id="btnDownloadAllHits" onclick="downloadAllSearchClips()"
+                class="hidden px-3.5 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white font-semibold transition flex items-center gap-2 shadow-lg shadow-rose-600/20 text-xs">
+                <i class="fa-solid fa-file-video"></i>
+                <span id="btnDownloadAllHitsText">Tüm Eşleşen Kesitleri Toplu İndir</span>
               </button>
             </div>
           </div>
-
-          <div class="flex items-center justify-between text-xs text-slate-400">
-            <span id="wordPoolStats">Kelimeler taranıyor...</span>
-            <span class="text-[11px] text-slate-500">Kelimeye tıkladığınızda arama sekmesine geçilip sonuçlar listelenir.</span>
-          </div>
-
-          <div id="wordCloudTags" class="flex flex-wrap items-center gap-2 pt-2 min-h-[200px] max-h-[550px] overflow-y-auto pr-1">
-            <div class="text-xs text-slate-500">Kelime havuzu yükleniyor...</div>
-          </div>
-        </section>
-      </div>
-      <!-- BÖLÜM 3 SONU -->
-
-      <!-- ========================================== -->
-      <!-- BÖLÜM 4: İNDİRİLEN KESİTLER GALERİSİ -->
-      <!-- ========================================== -->
-      <div id="sectionClips" class="tab-content hidden space-y-6">
-        <section class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-5">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center text-lg">
-                <i class="fa-solid fa-scissors"></i>
-              </div>
-              <div>
-                <h2 class="text-base font-bold text-slate-100 flex items-center gap-2">
-                  İndirilen Video Kesitleri Galerisi
-                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-300 border border-rose-500/20">MP4 Arşivi</span>
-                </h2>
-                <p class="text-xs text-slate-400">Bilgisayarınıza indirilen tüm yüksek kaliteli video kesitlerini buradan görüntüleyin, oynatın veya klasörünü açın.</p>
-              </div>
-            </div>
-
-            <div class="flex items-center gap-2">
-              <button onclick="openClipsFolder()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-600/20 hover:bg-rose-600/40 text-rose-300 hover:text-white border border-rose-500/30 transition flex items-center gap-2 shadow-sm">
-                <i class="fa-regular fa-folder-open text-rose-400"></i>
-                <span>Windows Gezgininde Aç</span>
-              </button>
-              <button onclick="loadClipsGallery()" class="p-2 text-xs text-slate-400 hover:text-white bg-slate-800 rounded-xl transition border border-slate-700" title="Galeriyi Yenile">
-                <i class="fa-solid fa-arrows-rotate"></i>
-              </button>
-            </div>
-          </div>
-
-          <!-- Kesit Filtresi ve İstatistik -->
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-400">
-            <div id="clipsGalleryStats">Kesitler yükleniyor...</div>
-            <input type="text" id="clipsSearchInput" oninput="filterClipsGallery()" placeholder="İndirilen kesitlerde ara..." 
-              class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none focus:border-rose-500 w-60">
-          </div>
-
-          <!-- Video Oynatıcı Önizleme Alanı -->
-          <div id="clipPlayerContainer" class="hidden bg-slate-950/90 border border-rose-500/30 rounded-2xl p-4 space-y-3">
-            <div class="flex items-center justify-between">
-              <h4 id="clipPlayerTitle" class="text-xs font-bold text-slate-200 truncate">Video Önizleme</h4>
-              <button onclick="closeClipPlayer()" class="w-6 h-6 rounded-lg bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center text-xs">
-                <i class="fa-solid fa-xmark"></i>
-              </button>
-            </div>
-            <video id="clipVideoPlayer" controls class="w-full max-h-[420px] rounded-xl bg-black shadow-inner"></video>
-          </div>
-
-          <!-- Kesitler Grid Listesi -->
-          <div id="clipsGalleryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            <!-- JavaScript ile doldurulur -->
-          </div>
-        </section>
-      </div>
-      <!-- BÖLÜM 4 SONU -->
-
-      <!-- İstatistik ve Durum Kartları -->
-      <section id="statsSection" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-4">
-        <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-4 flex items-center space-x-3 shadow-md">
-          <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-lg">
-            <i class="fa-solid fa-video"></i>
-          </div>
-          <div>
-            <div id="statTotal" class="text-xl font-bold">0</div>
-            <div class="text-xs text-slate-400">Kanal Toplamı</div>
-          </div>
         </div>
-        <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-4 flex items-center space-x-3 shadow-md">
-          <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-lg">
-            <i class="fa-solid fa-check-double"></i>
-          </div>
-          <div>
-            <div id="statSelected" class="text-xl font-bold text-indigo-400">0</div>
-            <div class="text-xs text-slate-400">İndirilecek Seçili</div>
-          </div>
-        </div>
-        <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-4 flex items-center space-x-3 shadow-md">
-          <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-lg">
-            <i class="fa-solid fa-hard-drive"></i>
-          </div>
-          <div>
-            <div id="statCached" class="text-xl font-bold text-emerald-400">0</div>
-            <div class="text-xs text-slate-400" title="Bilgisayarınızda transkriptler klasöründe zaten mevcut olanlar">Diskte Mevcut</div>
-          </div>
-        </div>
-        <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-4 flex items-center space-x-3 shadow-md">
-          <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-lg">
-            <i class="fa-solid fa-cloud-arrow-down"></i>
-          </div>
-          <div>
-            <div id="statUncached" class="text-xl font-bold text-amber-400">0</div>
-            <div class="text-xs text-slate-400">Henüz İndirilmemiş</div>
-          </div>
-        </div>
+
+        <!-- Sonuç Özeti & Sonuç Listesi -->
+        <div id="globalSearchSummary" class="text-xs text-slate-400 font-medium"></div>
+        <div id="globalSearchResults" class="space-y-3 max-h-[60vh] overflow-y-auto pr-1"></div>
       </section>
+    </div>
+    <!-- BÖLÜM 2 SONU -->
 
-      <!-- İndirme İlerleme ve Aksiyon Çubuğu -->
-      <section id="progressSection" class="hidden bg-slate-900/90 border border-indigo-500/30 rounded-2xl p-5 space-y-4 shadow-xl">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div class="space-y-1">
-            <div class="flex items-center gap-2">
-              <span id="progressSpinner" class="hidden text-indigo-400 animate-spin text-lg"><i class="fa-solid fa-circle-notch"></i></span>
-              <h3 id="progressTitle" class="font-bold text-slate-100 text-base">İndirme Paneli</h3>
+    <!-- ========================================== -->
+    <!-- BÖLÜM 3: GÖRSEL KELİME HAVUZU -->
+    <!-- ========================================== -->
+    <div id="sectionWordPool" class="tab-content hidden space-y-6">
+      <section class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-400 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-cloud"></i>
             </div>
-            <p id="progressSubtitle" class="text-xs text-slate-400">
-              Aşağıdaki filtreden istediğiniz kelimeyi aratıp (örn: <strong class="text-indigo-300">meclis</strong>) sadece çıkanları seçip indirebilirsiniz.
-            </p>
+            <div>
+              <h2 class="text-base font-bold text-slate-100 flex items-center gap-2">
+                Görsel Kelime Havuzu & İstatistikler
+                <span
+                  class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-purple-500/10 text-purple-300 border border-purple-500/20">%100
+                  Yerel / Sıfır Maliyet</span>
+              </h2>
+              <p class="text-xs text-slate-400">Transkriptlerde en çok tekrarlanan anahtar kelimeler. Tıklayarak anında
+                tüm meclis toplantılarındaki geçtiği yerleri inceleyebilirsiniz.</p>
+            </div>
           </div>
 
-          <div class="flex flex-wrap items-center gap-3">
-            <label class="flex items-center gap-1.5 text-xs text-slate-400 hover:text-slate-200 cursor-pointer select-none bg-slate-950/60 border border-slate-800 px-3 py-2 rounded-xl" title="İşaretlenirse diskte zaten bulunan transkriptler atlanmaz, YouTube'dan yeniden çekilir">
-              <input type="checkbox" id="forceDownloadCheckbox" class="w-3.5 h-3.5 rounded text-indigo-600 bg-slate-900 border-slate-700 focus:ring-0 cursor-pointer">
-              <span>Diskte olanları da yeniden indir</span>
-            </label>
-            <button id="downloadBtn" onclick="startBatchDownload()" class="bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-semibold px-5 py-2.5 rounded-xl shadow-lg shadow-emerald-600/30 transition flex items-center gap-2 text-sm">
-              <i class="fa-solid fa-cloud-arrow-down"></i>
-              <span id="downloadBtnText">Seçilenleri İndir</span>
-            </button>
-            <button id="stopBtn" onclick="stopDownload()" class="hidden bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition flex items-center gap-2">
-              <i class="fa-solid fa-circle-stop"></i> Durdur
-            </button>
-          </div>
-        </div>
-
-        <!-- İlerleme Çubuğu -->
-        <div class="space-y-1.5">
-          <div class="w-full bg-slate-950 rounded-full h-3 overflow-hidden p-0.5 border border-slate-800">
-            <div id="progressBar" class="bg-gradient-to-r from-indigo-500 via-indigo-400 to-emerald-400 h-full rounded-full transition-all duration-300 w-0"></div>
-          </div>
-          <div class="flex justify-between text-xs text-slate-400 font-mono">
-            <span id="progressText">0 / 0 (%0)</span>
-            <span id="currentStatusText" class="truncate max-w-md">Hazır</span>
-          </div>
-        </div>
-      </section>
-
-      <!-- Video Listesi Masası -->
-      <section id="listSection" class="hidden space-y-4">
-        
-        <!-- Arama ve Akıllı Filtre Butonları Barı -->
-        <div class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 shadow-lg">
-          
-          <!-- Arama Kutusu -->
-          <div class="relative flex-1 max-w-md">
-            <input type="text" id="filterInput" oninput="filterVideos()" placeholder="Örn: 'meclis' yazarak sadece toplantıları filtreleyin..." 
-              class="w-full bg-slate-950 border border-indigo-500/40 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/20 pl-10 pr-20 transition shadow-inner">
-            <i class="fa-solid fa-search absolute left-3.5 top-3.5 text-indigo-400 text-sm"></i>
-            <button id="clearFilterBtn" onclick="clearFilter()" class="hidden absolute right-2.5 top-2 px-2 py-1 text-xs text-slate-400 hover:text-white bg-slate-800 rounded-md transition">
-              Temizle
-            </button>
-          </div>
-
-          <!-- Filtre Sonuç Rozeti & Hızlı Seçim Butonları -->
           <div class="flex flex-wrap items-center gap-2">
-            <span id="filterStatsBadge" class="text-xs px-3 py-1.5 rounded-lg bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 font-medium">
-              0 video listeleniyor
-            </span>
-
-            <button onclick="selectFilteredOnly(true)" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-600/20 transition flex items-center gap-1.5" title="Sadece arama sonucundaki videoları seçer, diğerlerini kaldırır">
-              <i class="fa-solid fa-check"></i> <span id="btnSelectFilteredText">Filtrelenenleri Seç</span>
+            <button id="wordPoolScopeBadgeBtn" onclick="toggleWordPoolUseSelection()"
+              class="hidden px-3 py-2 rounded-xl text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition flex items-center gap-1.5"
+              title="Kelime havuzunu sadece seçili transkriptlerle sınırla veya tümünü göster">
+              <i class="fa-solid fa-filter text-[10px]"></i>
+              <span id="wordPoolScopeBadgeText">Seçili Kapsam</span>
             </button>
-            <button onclick="selectUncachedOnly()" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-600/80 hover:bg-amber-600 text-white shadow-md shadow-amber-600/20 transition flex items-center gap-1.5" title="Sadece henüz bilgisayarınıza indirilmemiş olan videoları seçer">
-              <i class="fa-solid fa-cloud-arrow-down"></i> Sadece İndirilmemişleri Seç
-            </button>
-            <button onclick="selectFilteredOnly(false)" class="px-3 py-1.5 rounded-lg text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition flex items-center gap-1.5" title="Sadece arama sonucundaki videoların seçimini kaldırır">
-              <i class="fa-regular fa-square"></i> Filtrelenenleri Bırak
-            </button>
-            <button onclick="selectAll(true)" class="px-3 py-1.5 rounded-lg text-xs bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition flex items-center gap-1.5" title="Kanalın tümünü seçer">
-              Tümü
-            </button>
-            <button onclick="selectAll(false)" class="px-3 py-1.5 rounded-lg text-xs bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition flex items-center gap-1.5" title="Tüm seçimleri temizler">
-              Sıfırla
+            <input type="text" id="wordPoolFilterInput" oninput="filterWordPoolTags()"
+              placeholder="Havuzda kelime ara..."
+              class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-500 outline-none focus:border-purple-500 w-48 sm:w-64">
+            <button onclick="loadWordPool(true)"
+              class="p-2 text-xs text-slate-400 hover:text-white bg-slate-800 rounded-xl transition border border-slate-700"
+              title="Yenile">
+              <i class="fa-solid fa-arrows-rotate"></i>
             </button>
           </div>
-
         </div>
 
-        <!-- Tablo -->
-        <div class="bg-slate-900/40 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
-          <div class="overflow-x-auto max-h-[600px] overflow-y-auto">
-            <table class="w-full text-left border-collapse">
-              <thead class="bg-slate-900/90 text-slate-400 text-xs font-semibold uppercase tracking-wider sticky top-0 border-b border-slate-800 z-10 backdrop-blur">
-                <tr>
-                  <th class="p-3.5 w-12 text-center">
-                    <input type="checkbox" id="headerCheckbox" onchange="toggleVisibleCheckboxes(this.checked)" class="w-4 h-4 rounded text-indigo-600 bg-slate-800 border-slate-700 focus:ring-0 cursor-pointer" title="Ekranda görünenleri seç / kaldır">
-                  </th>
-                  <th class="p-3.5 w-14 text-center">#</th>
-                  <th class="p-3.5 w-24">Görsel</th>
-                  <th class="p-3.5">Video Başlığı</th>
-                  <th class="p-3.5 w-24 text-center">Süre</th>
-                  <th class="p-3.5 w-32 text-center">Durum</th>
-                  <th class="p-3.5 w-36 text-right">İşlem</th>
-                </tr>
-              </thead>
-              <tbody id="videoTableBody" class="divide-y divide-slate-800/60 text-sm">
-                <!-- Dinamik JavaScript ile doldurulur -->
-              </tbody>
-            </table>
-          </div>
+        <div class="flex items-center justify-between text-xs text-slate-400">
+          <span id="wordPoolStats">Kelimeler taranıyor...</span>
+          <span class="text-[11px] text-slate-500">Kelimeye tıkladığınızda arama sekmesine geçilip sonuçlar
+            listelenir.</span>
+        </div>
+
+        <div id="wordCloudTags"
+          class="flex flex-wrap items-center gap-2 pt-2 min-h-[200px] max-h-[550px] overflow-y-auto pr-1">
+          <div class="text-xs text-slate-500">Kelime havuzu yükleniyor...</div>
         </div>
       </section>
+    </div>
+    <!-- BÖLÜM 3 SONU -->
 
-      <!-- Transkript Okuyucu Modal -->
-      <div id="transcriptModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-6">
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
-          
-          <!-- Modal Başlık Barı -->
-          <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between bg-slate-900/90">
-            <div class="pr-4 overflow-hidden space-y-1">
-              <div class="flex items-center gap-2">
-                <span id="modalLangBadge" class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">TR</span>
-                <h3 id="modalTitle" class="font-bold text-sm sm:text-base text-white truncate">Video Başlığı</h3>
-              </div>
-              <a id="modalLink" href="#" target="_blank" class="text-xs text-indigo-400 hover:underline flex items-center gap-1 truncate">
-                <i class="fa-brands fa-youtube"></i> <span id="modalLinkText">https://youtube.com/watch?v=...</span>
-              </a>
+    <!-- ========================================== -->
+    <!-- BÖLÜM 4: İNDİRİLEN KESİTLER GALERİSİ -->
+    <!-- ========================================== -->
+    <div id="sectionClips" class="tab-content hidden space-y-6">
+      <section class="bg-slate-900/80 border border-slate-800 rounded-2xl p-6 shadow-xl space-y-5">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-800 pb-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-rose-500/10 text-rose-400 flex items-center justify-center text-lg">
+              <i class="fa-solid fa-scissors"></i>
             </div>
-            <button onclick="closeModal()" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition">
-              <i class="fa-solid fa-xmark"></i>
+            <div>
+              <h2 class="text-base font-bold text-slate-100 flex items-center gap-2">
+                İndirilen Video Kesitleri Galerisi
+                <span
+                  class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-500/10 text-rose-300 border border-rose-500/20">MP4
+                  Arşivi</span>
+              </h2>
+              <p class="text-xs text-slate-400">Bilgisayarınıza indirilen tüm yüksek kaliteli video kesitlerini buradan
+                görüntüleyin, oynatın veya klasörünü açın.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="openClipsFolder()"
+              class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-rose-600/20 hover:bg-rose-600/40 text-rose-300 hover:text-white border border-rose-500/30 transition flex items-center gap-2 shadow-sm">
+              <i class="fa-regular fa-folder-open text-rose-400"></i>
+              <span>Windows Gezgininde Aç</span>
+            </button>
+            <button onclick="loadClipsGallery()"
+              class="p-2 text-xs text-slate-400 hover:text-white bg-slate-800 rounded-xl transition border border-slate-700"
+              title="Galeriyi Yenile">
+              <i class="fa-solid fa-arrows-rotate"></i>
             </button>
           </div>
-
-          <!-- Format Değiştirici & Arama Çubuğu -->
-          <div class="px-5 py-2.5 bg-slate-950/80 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
-            <!-- Format Butonları -->
-            <div class="flex items-center bg-slate-900 p-0.5 rounded-lg border border-slate-800">
-              <button id="viewBtnTs" onclick="switchModalView('ts')" class="px-3 py-1 rounded-md font-semibold text-xs transition bg-indigo-600 text-white shadow-sm flex items-center gap-1.5">
-                <i class="fa-regular fa-clock"></i> Zaman Damgalı
-              </button>
-              <button id="viewBtnClean" onclick="switchModalView('clean')" class="px-3 py-1 rounded-md font-medium text-xs text-slate-400 hover:text-white transition flex items-center gap-1.5">
-                <i class="fa-regular fa-file-lines"></i> Düz Metin
-              </button>
-            </div>
-
-            <!-- İstatistik & Arama -->
-            <div class="flex items-center gap-3 text-slate-400">
-              <span id="modalWordCount"><i class="fa-solid fa-align-left mr-1 text-slate-500"></i>0 kelime</span>
-              <span id="modalReadingTime"><i class="fa-regular fa-clock mr-1 text-slate-500"></i>~1 dk okuma</span>
-              <div class="relative w-36 sm:w-48">
-                <input type="text" id="modalSearchInput" oninput="searchInModal()" placeholder="Metinde ara..." 
-                  class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white placeholder-slate-500 outline-none focus:border-indigo-500 pl-7">
-                <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2 text-slate-500 text-[10px]"></i>
-              </div>
-            </div>
-          </div>
-
-          <!-- Modal Metin Alanı -->
-          <div class="p-5 sm:p-6 overflow-y-auto flex-1 font-mono text-xs sm:text-sm text-slate-200 leading-relaxed bg-slate-950/40 space-y-2 whitespace-pre-wrap select-text selection:bg-indigo-600" id="modalContent">
-            Yükleniyor...
-          </div>
-
-          <!-- Modal Alt Düğmeler -->
-          <div class="p-4 border-t border-slate-800 bg-slate-900 flex items-center justify-between">
-            <span id="modalFileStatus" class="text-xs text-slate-400 truncate max-w-[250px]">Kayıtlı dosya</span>
-            <div class="flex items-center gap-2">
-              <button onclick="copyModalText()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white transition flex items-center gap-1.5 shadow-sm">
-                <i class="fa-regular fa-copy" id="copyIcon"></i> <span id="copyBtnText">Kopyala</span>
-              </button>
-              <button onclick="downloadModalText()" class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition flex items-center gap-1.5 shadow-lg shadow-indigo-600/20">
-                <i class="fa-solid fa-download"></i> TXT İndir
-              </button>
-            </div>
-          </div>
-
         </div>
-      </div>
 
-      <!-- Klasör Bilgi Modalı -->
-      <div id="folderModal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
-        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 space-y-5 shadow-2xl animate-in fade-in zoom-in-95 duration-150">
+        <!-- Kesit Filtresi ve İstatistik -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs text-slate-400">
+          <div id="clipsGalleryStats">Kesitler yükleniyor...</div>
+          <input type="text" id="clipsSearchInput" oninput="filterClipsGallery()"
+            placeholder="İndirilen kesitlerde ara..."
+            class="bg-slate-950 border border-slate-700 rounded-xl px-3 py-1.5 text-xs text-white placeholder-slate-500 outline-none focus:border-rose-500 w-60">
+        </div>
+
+        <!-- Video Oynatıcı Önizleme Alanı -->
+        <div id="clipPlayerContainer"
+          class="hidden bg-slate-950/90 border border-rose-500/30 rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
-            <div class="flex items-center gap-3">
-              <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-lg">
-                <i class="fa-regular fa-folder-open"></i>
-              </div>
-              <div>
-                <h3 class="font-bold text-slate-100 text-base" id="folderModalTitle">Transkript Klasörü</h3>
-                <p class="text-xs text-slate-400" id="folderModalSubtitle">Dosyalarınız bu klasörde saklanmaktadır.</p>
-              </div>
-            </div>
-            <button onclick="closeFolderModal()" class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition">
+            <h4 id="clipPlayerTitle" class="text-xs font-bold text-slate-200 truncate">Video Önizleme</h4>
+            <button onclick="closeClipPlayer()"
+              class="w-6 h-6 rounded-lg bg-slate-800 text-slate-400 hover:text-white flex items-center justify-center text-xs">
               <i class="fa-solid fa-xmark"></i>
             </button>
           </div>
+          <video id="clipVideoPlayer" controls class="w-full max-h-[420px] rounded-xl bg-black shadow-inner"></video>
+        </div>
 
-          <div class="space-y-2">
-            <label class="text-xs font-semibold text-slate-400">Tam Klasör Yolu (Panoya Otomatik Kopyalandı):</label>
-            <div class="flex items-center gap-2">
-              <input type="text" id="folderPathInput" readonly class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-mono text-emerald-400 select-all outline-none">
-              <button onclick="copyFolderPath()" class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition flex items-center gap-1.5 shadow-md">
-                <i class="fa-regular fa-copy" id="copyFolderIcon"></i> <span id="copyFolderBtnText">Kopyala</span>
-              </button>
-            </div>
-          </div>
+        <!-- Kesitler Grid Listesi -->
+        <div id="clipsGalleryGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- JavaScript ile doldurulur -->
+        </div>
+      </section>
+    </div>
+    <!-- BÖLÜM 4 SONU -->
 
-          <div class="p-3.5 bg-slate-950/70 border border-slate-800/80 rounded-xl text-xs text-slate-400 space-y-1.5 leading-relaxed">
-            <div class="font-semibold text-slate-300 flex items-center gap-1.5">
-              <i class="fa-solid fa-lightbulb text-amber-400"></i> Windows Gezgini Arkada Kaldıysa:
-            </div>
-            <p>1. Klavyeden <kbd class="px-1.5 py-0.5 bg-slate-800 text-slate-200 rounded border border-slate-700 font-mono">Win + R</kbd> tuşuna basın.</p>
-            <p>2. Açılan kutucuğa <kbd class="px-1.5 py-0.5 bg-slate-800 text-slate-200 rounded border border-slate-700 font-mono">Ctrl + V</kbd> ile yolu yapıştırıp <kbd class="px-1.5 py-0.5 bg-slate-800 text-slate-200 rounded border border-slate-700 font-mono">Enter</kbd>'a basın.</p>
-            <p>3. Veya proje dizinindeki <span class="text-indigo-300 font-mono font-bold">Klasoru_Ac.bat</span> dosyasına çift tıklayabilirsiniz.</p>
-          </div>
+    <!-- İstatistik ve Durum Kartları -->
+    <section id="statsSection" class="hidden grid grid-cols-2 sm:grid-cols-4 gap-4">
+      <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-4 flex items-center space-x-3 shadow-md">
+        <div class="w-10 h-10 rounded-xl bg-blue-500/10 text-blue-400 flex items-center justify-center text-lg">
+          <i class="fa-solid fa-video"></i>
+        </div>
+        <div>
+          <div id="statTotal" class="text-xl font-bold">0</div>
+          <div class="text-xs text-slate-400">Kanal Toplamı</div>
+        </div>
+      </div>
+      <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-4 flex items-center space-x-3 shadow-md">
+        <div class="w-10 h-10 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center text-lg">
+          <i class="fa-solid fa-check-double"></i>
+        </div>
+        <div>
+          <div id="statSelected" class="text-xl font-bold text-indigo-400">0</div>
+          <div class="text-xs text-slate-400">İndirilecek Seçili</div>
+        </div>
+      </div>
+      <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-4 flex items-center space-x-3 shadow-md">
+        <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center text-lg">
+          <i class="fa-solid fa-hard-drive"></i>
+        </div>
+        <div>
+          <div id="statCached" class="text-xl font-bold text-emerald-400">0</div>
+          <div class="text-xs text-slate-400" title="Bilgisayarınızda transkriptler klasöründe zaten mevcut olanlar">
+            Diskte Mevcut</div>
+        </div>
+      </div>
+      <div class="bg-slate-900/60 border border-slate-800 rounded-xl p-4 flex items-center space-x-3 shadow-md">
+        <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-lg">
+          <i class="fa-solid fa-cloud-arrow-down"></i>
+        </div>
+        <div>
+          <div id="statUncached" class="text-xl font-bold text-amber-400">0</div>
+          <div class="text-xs text-slate-400">Henüz İndirilmemiş</div>
+        </div>
+      </div>
+    </section>
 
-          <div class="flex items-center justify-between pt-2">
-            <button onclick="downloadZip()" class="text-xs text-emerald-400 hover:text-emerald-300 flex items-center gap-1.5 underline decoration-dotted font-medium">
-              <i class="fa-solid fa-file-zipper"></i> Tümünü ZIP Olarak İndir
-            </button>
-            <button onclick="closeFolderModal()" class="px-5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white transition">
-              Kapat
-            </button>
+    <!-- İndirme İlerleme ve Aksiyon Çubuğu -->
+    <section id="progressSection"
+      class="hidden bg-slate-900/90 border border-indigo-500/30 rounded-2xl p-5 space-y-4 shadow-xl">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <div class="flex items-center gap-2">
+            <span id="progressSpinner" class="hidden text-indigo-400 animate-spin text-lg"><i
+                class="fa-solid fa-circle-notch"></i></span>
+            <h3 id="progressTitle" class="font-bold text-slate-100 text-base">İndirme Paneli</h3>
           </div>
+          <p id="progressSubtitle" class="text-xs text-slate-400">
+            Aşağıdaki filtreden istediğiniz kelimeyi aratıp (örn: <strong class="text-indigo-300">meclis</strong>)
+            sadece çıkanları seçip indirebilirsiniz.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <label
+            class="flex items-center gap-1.5 text-xs text-slate-400 hover:text-slate-200 cursor-pointer select-none bg-slate-950/60 border border-slate-800 px-3 py-2 rounded-xl"
+            title="İşaretlenirse diskte zaten bulunan transkriptler atlanmaz, YouTube'dan yeniden çekilir">
+            <input type="checkbox" id="forceDownloadCheckbox"
+              class="w-3.5 h-3.5 rounded text-indigo-600 bg-slate-900 border-slate-700 focus:ring-0 cursor-pointer">
+            <span>Diskte olanları da yeniden indir</span>
+          </label>
+          <button id="downloadBtn" onclick="startBatchDownload()"
+            class="bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-semibold px-5 py-2.5 rounded-xl shadow-lg shadow-emerald-600/30 transition flex items-center gap-2 text-sm">
+            <i class="fa-solid fa-cloud-arrow-down"></i>
+            <span id="downloadBtnText">Seçilenleri İndir</span>
+          </button>
+          <button id="stopBtn" onclick="stopDownload()"
+            class="hidden bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-semibold px-4 py-2.5 rounded-xl text-sm transition flex items-center gap-2">
+            <i class="fa-solid fa-circle-stop"></i> Durdur
+          </button>
         </div>
       </div>
 
-    </main>
+      <!-- İlerleme Çubuğu -->
+      <div class="space-y-1.5">
+        <div class="w-full bg-slate-950 rounded-full h-3 overflow-hidden p-0.5 border border-slate-800">
+          <div id="progressBar"
+            class="bg-gradient-to-r from-indigo-500 via-indigo-400 to-emerald-400 h-full rounded-full transition-all duration-300 w-0">
+          </div>
+        </div>
+        <div class="flex justify-between text-xs text-slate-400 font-mono">
+          <span id="progressText">0 / 0 (%0)</span>
+          <span id="currentStatusText" class="truncate max-w-md">Hazır</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Video Listesi Masası -->
+    <section id="listSection" class="hidden space-y-4">
+
+      <!-- Arama ve Akıllı Filtre Butonları Barı -->
+      <div
+        class="bg-slate-900/80 p-4 rounded-2xl border border-slate-800 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4 shadow-lg">
+
+        <!-- Arama Kutusu -->
+        <div class="relative flex-1 max-w-md">
+          <input type="text" id="filterInput" oninput="filterVideos()"
+            placeholder="Örn: 'meclis' yazarak sadece toplantıları filtreleyin..."
+            class="w-full bg-slate-950 border border-indigo-500/40 rounded-xl px-4 py-2.5 text-xs sm:text-sm text-white placeholder-slate-500 outline-none focus:border-indigo-400 focus:ring-2 focus:ring-indigo-500/20 pl-10 pr-20 transition shadow-inner">
+          <i class="fa-solid fa-search absolute left-3.5 top-3.5 text-indigo-400 text-sm"></i>
+          <button id="clearFilterBtn" onclick="clearFilter()"
+            class="hidden absolute right-2.5 top-2 px-2 py-1 text-xs text-slate-400 hover:text-white bg-slate-800 rounded-md transition">
+            Temizle
+          </button>
+        </div>
+
+        <!-- Filtre Sonuç Rozeti & Hızlı Seçim Butonları -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span id="filterStatsBadge"
+            class="text-xs px-3 py-1.5 rounded-lg bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 font-medium">
+            0 video listeleniyor
+          </span>
+
+          <button onclick="searchInSelectedFromScanner()"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white shadow-md shadow-emerald-600/20 transition flex items-center gap-1.5"
+            title="Tabloda işaretlediğiniz ve indirilmiş olan transkriptlerin sadece kendi içinde arama yapar">
+            <i class="fa-solid fa-magnifying-glass-chart"></i> <span>Seçililerde Ara</span>
+          </button>
+          <button onclick="selectFilteredOnly(true)"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-600/20 transition flex items-center gap-1.5"
+            title="Sadece arama sonucundaki videoları seçer, diğerlerini kaldırır">
+            <i class="fa-solid fa-check"></i> <span id="btnSelectFilteredText">Filtrelenenleri Seç</span>
+          </button>
+          <button onclick="selectUncachedOnly()"
+            class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-600/80 hover:bg-amber-600 text-white shadow-md shadow-amber-600/20 transition flex items-center gap-1.5"
+            title="Sadece henüz bilgisayarınıza indirilmemiş olan videoları seçer">
+            <i class="fa-solid fa-cloud-arrow-down"></i> Sadece İndirilmemişleri Seç
+          </button>
+          <button onclick="selectFilteredOnly(false)"
+            class="px-3 py-1.5 rounded-lg text-xs bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition flex items-center gap-1.5"
+            title="Sadece arama sonucundaki videoların seçimini kaldırır">
+            <i class="fa-regular fa-square"></i> Filtrelenenleri Bırak
+          </button>
+          <button onclick="selectAll(true)"
+            class="px-3 py-1.5 rounded-lg text-xs bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition flex items-center gap-1.5"
+            title="Kanalın tümünü seçer">
+            Tümü
+          </button>
+          <button onclick="selectAll(false)"
+            class="px-3 py-1.5 rounded-lg text-xs bg-slate-800/80 hover:bg-slate-700 text-slate-300 border border-slate-700 transition flex items-center gap-1.5"
+            title="Tüm seçimleri temizler">
+            Sıfırla
+          </button>
+        </div>
+
+      </div>
+
+      <!-- Tablo -->
+      <div class="bg-slate-900/40 border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+        <div class="overflow-x-auto max-h-[600px] overflow-y-auto">
+          <table class="w-full text-left border-collapse">
+            <thead
+              class="bg-slate-900/90 text-slate-400 text-xs font-semibold uppercase tracking-wider sticky top-0 border-b border-slate-800 z-10 backdrop-blur">
+              <tr>
+                <th class="p-3.5 w-12 text-center">
+                  <input type="checkbox" id="headerCheckbox" onchange="toggleVisibleCheckboxes(this.checked)"
+                    class="w-4 h-4 rounded text-indigo-600 bg-slate-800 border-slate-700 focus:ring-0 cursor-pointer"
+                    title="Ekranda görünenleri seç / kaldır">
+                </th>
+                <th class="p-3.5 w-14 text-center">#</th>
+                <th class="p-3.5 w-24">Görsel</th>
+                <th class="p-3.5">Video Başlığı</th>
+                <th class="p-3.5 w-24 text-center">Süre</th>
+                <th class="p-3.5 w-32 text-center">Durum</th>
+                <th class="p-3.5 w-36 text-right">İşlem</th>
+              </tr>
+            </thead>
+            <tbody id="videoTableBody" class="divide-y divide-slate-800/60 text-sm">
+              <!-- Dinamik JavaScript ile doldurulur -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transkript Okuyucu Modal -->
+    <div id="transcriptModal"
+      class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-3 sm:p-6">
+      <div
+        class="bg-slate-900 border border-slate-800 rounded-2xl max-w-4xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden animate-in fade-in zoom-in-95 duration-150">
+
+        <!-- Modal Başlık Barı -->
+        <div class="p-4 sm:p-5 border-b border-slate-800 flex items-center justify-between bg-slate-900/90">
+          <div class="pr-4 overflow-hidden space-y-1">
+            <div class="flex items-center gap-2">
+              <span id="modalLangBadge"
+                class="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">TR</span>
+              <h3 id="modalTitle" class="font-bold text-sm sm:text-base text-white truncate">Video Başlığı</h3>
+            </div>
+            <a id="modalLink" href="#" target="_blank"
+              class="text-xs text-indigo-400 hover:underline flex items-center gap-1 truncate">
+              <i class="fa-brands fa-youtube"></i> <span id="modalLinkText">https://youtube.com/watch?v=...</span>
+            </a>
+          </div>
+          <button onclick="closeModal()"
+            class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <!-- Format Değiştirici & Arama Çubuğu -->
+        <div
+          class="px-5 py-2.5 bg-slate-950/80 border-b border-slate-800 flex flex-wrap items-center justify-between gap-3 text-xs">
+          <!-- Format Butonları -->
+          <div class="flex items-center bg-slate-900 p-0.5 rounded-lg border border-slate-800">
+            <button id="viewBtnTs" onclick="switchModalView('ts')"
+              class="px-3 py-1 rounded-md font-semibold text-xs transition bg-indigo-600 text-white shadow-sm flex items-center gap-1.5">
+              <i class="fa-regular fa-clock"></i> Zaman Damgalı
+            </button>
+            <button id="viewBtnClean" onclick="switchModalView('clean')"
+              class="px-3 py-1 rounded-md font-medium text-xs text-slate-400 hover:text-white transition flex items-center gap-1.5">
+              <i class="fa-regular fa-file-lines"></i> Düz Metin
+            </button>
+          </div>
+
+          <!-- İstatistik & Arama -->
+          <div class="flex items-center gap-3 text-slate-400">
+            <span id="modalWordCount"><i class="fa-solid fa-align-left mr-1 text-slate-500"></i>0 kelime</span>
+            <span id="modalReadingTime"><i class="fa-regular fa-clock mr-1 text-slate-500"></i>~1 dk okuma</span>
+            <div class="relative w-36 sm:w-48">
+              <input type="text" id="modalSearchInput" oninput="searchInModal()" placeholder="Metinde ara..."
+                class="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1 text-xs text-white placeholder-slate-500 outline-none focus:border-indigo-500 pl-7">
+              <i class="fa-solid fa-magnifying-glass absolute left-2.5 top-2 text-slate-500 text-[10px]"></i>
+            </div>
+          </div>
+        </div>
+
+        <!-- Modal Metin Alanı -->
+        <div
+          class="p-5 sm:p-6 overflow-y-auto flex-1 font-mono text-xs sm:text-sm text-slate-200 leading-relaxed bg-slate-950/40 space-y-2 whitespace-pre-wrap select-text selection:bg-indigo-600"
+          id="modalContent">
+          Yükleniyor...
+        </div>
+
+        <!-- Modal Alt Düğmeler -->
+        <div class="p-4 border-t border-slate-800 bg-slate-900 flex items-center justify-between">
+          <span id="modalFileStatus" class="text-xs text-slate-400 truncate max-w-[250px]">Kayıtlı dosya</span>
+          <div class="flex items-center gap-2">
+            <button onclick="copyModalText()"
+              class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white transition flex items-center gap-1.5 shadow-sm">
+              <i class="fa-regular fa-copy" id="copyIcon"></i> <span id="copyBtnText">Kopyala</span>
+            </button>
+            <button onclick="downloadModalText()"
+              class="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-500 text-white transition flex items-center gap-1.5 shadow-lg shadow-indigo-600/20">
+              <i class="fa-solid fa-download"></i> TXT İndir
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Klasör Bilgi Modalı -->
+    <div id="folderModal"
+      class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+      <div
+        class="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 space-y-5 shadow-2xl animate-in fade-in zoom-in-95 duration-150">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-400 flex items-center justify-center text-lg">
+              <i class="fa-regular fa-folder-open"></i>
+            </div>
+            <div>
+              <h3 class="font-bold text-slate-100 text-base" id="folderModalTitle">Transkript Klasörü</h3>
+              <p class="text-xs text-slate-400" id="folderModalSubtitle">Dosyalarınız bu klasörde saklanmaktadır.</p>
+            </div>
+          </div>
+          <button onclick="closeFolderModal()"
+            class="w-8 h-8 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white flex items-center justify-center transition">
+            <i class="fa-solid fa-xmark"></i>
+          </button>
+        </div>
+
+        <div class="space-y-2">
+          <label class="text-xs font-semibold text-slate-400">Tam Klasör Yolu (Panoya Otomatik Kopyalandı):</label>
+          <div class="flex items-center gap-2">
+            <input type="text" id="folderPathInput" readonly
+              class="flex-1 bg-slate-950 border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs font-mono text-emerald-400 select-all outline-none">
+            <button onclick="copyFolderPath()"
+              class="bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold px-4 py-2.5 rounded-xl transition flex items-center gap-1.5 shadow-md">
+              <i class="fa-regular fa-copy" id="copyFolderIcon"></i> <span id="copyFolderBtnText">Kopyala</span>
+            </button>
+          </div>
+        </div>
+
+        <div
+          class="p-3.5 bg-slate-950/70 border border-slate-800/80 rounded-xl text-xs text-slate-400 space-y-1.5 leading-relaxed">
+          <div class="font-semibold text-slate-300 flex items-center gap-1.5">
+            <i class="fa-solid fa-lightbulb text-amber-400"></i> Windows Gezgini Arkada Kaldıysa:
+          </div>
+          <p>1. Klavyeden <kbd
+              class="px-1.5 py-0.5 bg-slate-800 text-slate-200 rounded border border-slate-700 font-mono">Win + R</kbd>
+            tuşuna basın.</p>
+          <p>2. Açılan kutucuğa <kbd
+              class="px-1.5 py-0.5 bg-slate-800 text-slate-200 rounded border border-slate-700 font-mono">Ctrl + V</kbd>
+            ile yolu yapıştırıp <kbd
+              class="px-1.5 py-0.5 bg-slate-800 text-slate-200 rounded border border-slate-700 font-mono">Enter</kbd>'a
+            basın.</p>
+          <p>3. Veya proje dizinindeki <span class="text-indigo-300 font-mono font-bold">Klasoru_Ac.bat</span> dosyasına
+            çift tıklayabilirsiniz.</p>
+        </div>
+
+        <div class="flex items-center justify-between pt-2">
+          <button onclick="downloadZip()"
+            class="text-xs text-emerald-400 hover:text-emerald-300 flex items-center gap-1.5 underline decoration-dotted font-medium">
+            <i class="fa-solid fa-file-zipper"></i> Tümünü ZIP Olarak İndir
+          </button>
+          <button onclick="closeFolderModal()"
+            class="px-5 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-white transition">
+            Kapat
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </main>
   </div>
 
   <!-- Alt Bilgi -->
@@ -650,7 +925,7 @@
     }
 
     // Zaman Damgası Switch
-    document.getElementById('timestampsCheckbox').addEventListener('change', function() {
+    document.getElementById('timestampsCheckbox').addEventListener('change', function () {
       const label = document.getElementById('timestampLabel');
       if (this.checked) {
         label.innerText = '⏱️ Zaman Damgalı';
@@ -665,7 +940,7 @@
     function showToast(message, type = 'info') {
       const container = document.getElementById('toastContainer');
       const toast = document.createElement('div');
-      
+
       let colors = 'bg-slate-800 border-slate-700 text-white';
       let icon = '<i class="fa-solid fa-circle-info text-blue-400"></i>';
 
@@ -742,7 +1017,7 @@
           document.getElementById('statsSection').classList.remove('hidden');
           document.getElementById('progressSection').classList.remove('hidden');
           document.getElementById('listSection').classList.remove('hidden');
-          
+
           showToast(`${data.channel_title}: Toplam ${data.count} video (Normal + Canlı Yayınlar) listelendi.`, 'success');
         } else {
           showToast(data.error || 'Bu linkte video bulunamadı. Lütfen URL kontrol edin.', 'error');
@@ -759,7 +1034,7 @@
     function getFilteredIndices() {
       const rawFilter = document.getElementById('filterInput').value;
       const normalizedFilter = normalizeTr(rawFilter);
-      
+
       const indices = [];
       videos.forEach((v, idx) => {
         if (!normalizedFilter || normalizeTr(v.title).includes(normalizedFilter)) {
@@ -1004,6 +1279,8 @@
           video.text_timestamped = data.text_timestamped || data.text;
           video.text_clean = data.text_clean || data.text;
           video.filename = data.file;
+          isTranscriptsLoaded = false;
+          isWordPoolLoaded = false;
           showToast(`"${video.title.substring(0, 30)}..." hazır!`, 'success');
           openModal(index);
         } else {
@@ -1034,7 +1311,7 @@
       const downloadBtn = document.getElementById('downloadBtn');
       const stopBtn = document.getElementById('stopBtn');
       const spinner = document.getElementById('progressSpinner');
-      
+
       downloadBtn.classList.add('hidden');
       stopBtn.classList.remove('hidden');
       spinner.classList.remove('hidden');
@@ -1055,8 +1332,9 @@
         video.status = 'downloading';
         renderVideoList();
 
-        document.getElementById('currentStatusText').innerText = `[${i+1}/${totalToDownload}] ${video.title}`;
+        document.getElementById('currentStatusText').innerText = `[${i + 1}/${totalToDownload}] ${video.title}`;
 
+        let wasCached = false;
         try {
           const res = await fetch('/api/download-single', {
             method: 'POST',
@@ -1074,6 +1352,7 @@
 
           const data = await res.json();
           if (data.success) {
+            wasCached = Boolean(data.cached);
             video.status = data.cached ? 'cached' : 'success';
             video.cached = true;
             video.transcript = data.text;
@@ -1093,20 +1372,23 @@
         const percent = Math.round((doneCount / totalToDownload) * 100);
         document.getElementById('progressBar').style.width = `${percent}%`;
         document.getElementById('progressText').innerText = `${doneCount} / ${totalToDownload} (%${percent})`;
-        
+
         updateStats();
         renderVideoList();
 
-        if (i < selectedList.length - 1 && !shouldStop && !data?.cached) {
+        if (i < selectedList.length - 1 && !shouldStop && !wasCached) {
           await new Promise(r => setTimeout(r, 600));
         }
       }
+
+      isTranscriptsLoaded = false;
+      isWordPoolLoaded = false;
 
       isDownloading = false;
       downloadBtn.classList.remove('hidden');
       stopBtn.classList.add('hidden');
       spinner.classList.add('hidden');
-      
+
       if (shouldStop) {
         document.getElementById('progressTitle').innerText = 'İndirme Durduruldu.';
         document.getElementById('currentStatusText').innerText = 'Kullanıcı tarafından durduruldu.';
@@ -1143,7 +1425,7 @@
     function updateModalDisplay() {
       if (!currentModalData) return;
       const contentEl = document.getElementById('modalContent');
-      
+
       let textToShow = currentModalData.transcript;
       if (currentModalView === 'ts' && currentModalData.text_timestamped) {
         textToShow = currentModalData.text_timestamped;
@@ -1155,7 +1437,7 @@
 
       const words = textToShow.trim().split(/\s+/).filter(Boolean).length;
       document.getElementById('modalWordCount').innerHTML = `<i class="fa-solid fa-align-left mr-1 text-slate-500"></i>${words.toLocaleString()} kelime`;
-      
+
       const readingMinutes = Math.max(1, Math.round(words / 150));
       document.getElementById('modalReadingTime').innerHTML = `<i class="fa-regular fa-clock mr-1 text-slate-500"></i>~${readingMinutes} dk okuma`;
     }
@@ -1200,7 +1482,7 @@
       if (!currentModalData) return;
       const query = document.getElementById('modalSearchInput').value.trim();
       const contentEl = document.getElementById('modalContent');
-      
+
       let baseText = currentModalData.transcript;
       if (currentModalView === 'ts' && currentModalData.text_timestamped) {
         baseText = currentModalData.text_timestamped;
@@ -1308,7 +1590,7 @@
         if (data.success && data.path) {
           try {
             await navigator.clipboard.writeText(data.path);
-          } catch (_) {}
+          } catch (_) { }
           showFolderModal(data.path, data.count, data.channel);
           showToast(`Klasör açma komutu verildi. Yol panoya kopyalandı!`, 'success');
         } else {
@@ -1325,9 +1607,15 @@
       window.location.href = '/api/download-zip' + query;
     }
 
-    // ---- Tam metin arama & Görsel Kelime Havuzu ----
+    // ---- Tam metin arama, Transkript Kapsam Seçici & Görsel Kelime Havuzu ----
     let isWordPoolLoaded = false;
     let isClipsGalleryLoaded = false;
+    let isTranscriptsLoaded = false;
+    let availableTranscripts = [];
+    let availableChannels = [];
+    let searchScopeMode = 'all'; // 'all' | 'selected'
+    let selectedTranscriptFiles = new Set();
+    let wordPoolUseSelection = true;
     let allClipsData = [];
     let currentSearchResultsList = [];
     let activeMainTab = 'scanner';
@@ -1338,9 +1626,9 @@
       const tabs = ['scanner', 'search', 'wordpool', 'clips'];
       tabs.forEach(t => {
         const btn = document.getElementById(`navTab${t.charAt(0).toUpperCase() + t.slice(1)}`);
-        const section = document.getElementById(t === 'scanner' ? 'sectionScanner' : 
-                               t === 'search' ? 'sectionSearch' : 
-                               t === 'wordpool' ? 'sectionWordPool' : 'sectionClips');
+        const section = document.getElementById(t === 'scanner' ? 'sectionScanner' :
+          t === 'search' ? 'sectionSearch' :
+            t === 'wordpool' ? 'sectionWordPool' : 'sectionClips');
         if (t === tabId) {
           if (btn) {
             btn.className = 'nav-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition flex items-center gap-2 bg-indigo-600 text-white shadow-md shadow-indigo-600/20 shrink-0';
@@ -1354,11 +1642,17 @@
         }
       });
 
-      if (tabId === 'wordpool' && !isWordPoolLoaded) {
-        loadWordPool();
+      if (tabId === 'wordpool') {
+        updateWordPoolScopeBadge();
+        if (!isWordPoolLoaded) loadWordPool();
       } else if (tabId === 'clips') {
         loadClipsGallery();
       } else if (tabId === 'search') {
+        if (!isTranscriptsLoaded) {
+          loadAvailableTranscripts();
+        } else {
+          updateScopeSummaryUI();
+        }
         setTimeout(() => document.getElementById('globalSearchInput')?.focus(), 100);
       }
     }
@@ -1376,6 +1670,499 @@
       switchMainTab('wordpool');
     }
 
+    // ==========================================
+    // BELİRLİ TRANSKRİPTLERDE ARAMA KAPSAM YÖNETİMİ
+    // ==========================================
+    async function loadAvailableTranscripts(force = false) {
+      if (isTranscriptsLoaded && !force) return;
+      const listEl = document.getElementById('scopeTranscriptList');
+      if (listEl) {
+        listEl.innerHTML = '<div class="p-4 text-xs text-slate-500 text-center flex items-center justify-center gap-2"><i class="fa-solid fa-circle-notch animate-spin text-indigo-400"></i> Diskteki transkriptler listeleniyor...</div>';
+      }
+
+      try {
+        const res = await fetch('/api/transcripts');
+        const data = await res.json();
+        if (!data.success) throw new Error(data.error || 'Transkript listesi alınamadı');
+
+        availableTranscripts = data.transcripts || [];
+        availableChannels = data.channels || [];
+        isTranscriptsLoaded = true;
+
+        // Silinmiş dosyalar varsa seçim kümesinden temizle
+        const validFiles = new Set(availableTranscripts.map(t => t.file));
+        Array.from(selectedTranscriptFiles).forEach(f => {
+          if (!validFiles.has(f)) selectedTranscriptFiles.delete(f);
+        });
+
+        populateSearchChannelSelect();
+        renderScopeQuickChips();
+        renderScopeTranscriptList();
+        updateScopeSummaryUI();
+      } catch (err) {
+        if (listEl) {
+          listEl.innerHTML = `<div class="p-4 text-xs text-rose-400 text-center">Transkriptler yüklenemedi: ${escapeHtml(err.message)}</div>`;
+        }
+      }
+    }
+
+    function populateSearchChannelSelect() {
+      const sel = document.getElementById('searchChannelSelect');
+      if (!sel) return;
+      const prevVal = sel.value;
+      sel.innerHTML = `<option value="">Tüm Kanallar (${availableTranscripts.length})</option>`;
+      availableChannels.forEach(ch => {
+        const opt = document.createElement('option');
+        opt.value = ch.name;
+        opt.textContent = `${ch.name} (${ch.count})`;
+        sel.appendChild(opt);
+      });
+      if (prevVal && availableChannels.some(c => c.name === prevVal)) {
+        sel.value = prevVal;
+      }
+    }
+
+    function onSearchChannelChange() {
+      renderScopeQuickChips();
+      renderScopeTranscriptList();
+      updateScopeSummaryUI();
+    }
+
+    function getScopeFilteredTranscripts() {
+      const channelVal = document.getElementById('searchChannelSelect')?.value || '';
+      const rawFilter = document.getElementById('scopeFilterInput')?.value || '';
+      const normFilter = normalizeTr(rawFilter);
+      const terms = normFilter.split(/\s+/).filter(Boolean);
+
+      return availableTranscripts.filter(t => {
+        if (channelVal && t.channel !== channelVal) return false;
+        if (terms.length === 0) return true;
+        const hay = normalizeTr(`${t.title} ${t.channel}`);
+        return terms.every(term => hay.includes(term));
+      });
+    }
+
+    function renderScopeQuickChips() {
+      const container = document.getElementById('scopeQuickChips');
+      if (!container) return;
+      const channelVal = document.getElementById('searchChannelSelect')?.value || '';
+      const pool = channelVal ? availableTranscripts.filter(t => t.channel === channelVal) : availableTranscripts;
+
+      if (pool.length === 0) {
+        container.innerHTML = '';
+        return;
+      }
+
+      // Başlıklardaki yılları (2020-2035) ve sık geçen özel terimleri otomatik tespit et
+      const yearCounts = {};
+      let olaganustuCount = 0;
+      let birlesim2Count = 0;
+
+      pool.forEach(t => {
+        const years = t.title.match(/\b(202\d|203\d)\b/g);
+        if (years) {
+          Array.from(new Set(years)).forEach(y => {
+            yearCounts[y] = (yearCounts[y] || 0) + 1;
+          });
+        }
+        const normT = normalizeTr(t.title);
+        if (normT.includes('olaganustu')) olaganustuCount++;
+        if (normT.includes('2. birlesim') || normT.includes('2 birlesim')) birlesim2Count++;
+      });
+
+      const chips = [];
+      Object.keys(yearCounts).sort((a, b) => b.localeCompare(a)).forEach(yr => {
+        chips.push({ label: `📅 ${yr}`, query: yr, count: yearCounts[yr] });
+      });
+      if (olaganustuCount > 0) {
+        chips.push({ label: '⚡ Olağanüstü', query: 'Olağanüstü', count: olaganustuCount });
+      }
+      if (birlesim2Count > 0) {
+        chips.push({ label: '🔢 2. Birleşim', query: '2. Birleşim', count: birlesim2Count });
+      }
+
+      if (chips.length === 0) {
+        container.innerHTML = '';
+        return;
+      }
+
+      container.innerHTML = `<span class="text-slate-500 mr-1">Hızlı Seçim:</span>`;
+      chips.forEach(chip => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-indigo-600/30 text-slate-300 hover:text-indigo-200 border border-slate-800 hover:border-indigo-500/40 transition flex items-center gap-1';
+        btn.title = `"${chip.query}" içeren ${chip.count} transkripti filtrele ve seç`;
+        btn.innerHTML = `<span>${escapeHtml(chip.label)}</span><span class="text-[10px] text-slate-500 font-mono">(${chip.count})</span>`;
+        btn.onclick = () => {
+          const inp = document.getElementById('scopeFilterInput');
+          if (inp) inp.value = chip.query;
+          selectFilteredScopeTranscripts(true);
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function clearScopeFilter() {
+      const inp = document.getElementById('scopeFilterInput');
+      if (inp) {
+        inp.value = '';
+        inp.focus();
+      }
+      renderScopeTranscriptList();
+    }
+
+    function renderScopeTranscriptList() {
+      const listEl = document.getElementById('scopeTranscriptList');
+      const rawFilter = (document.getElementById('scopeFilterInput')?.value || '').trim();
+      const clearBtn = document.getElementById('clearScopeFilterBtn');
+      const onlyFilteredBtn = document.getElementById('btnScopeSelectOnlyFiltered');
+
+      if (clearBtn) {
+        if (rawFilter) clearBtn.classList.remove('hidden');
+        else clearBtn.classList.add('hidden');
+      }
+
+      if (!listEl) return;
+
+      if (availableTranscripts.length === 0) {
+        listEl.innerHTML = '<div class="p-5 text-xs text-slate-500 text-center">Henüz bilgisayarınıza indirilmiş transkript bulunmuyor. Önce 1. sekmeden transkript indirin.</div>';
+        return;
+      }
+
+      const filtered = getScopeFilteredTranscripts();
+      if (onlyFilteredBtn) {
+        onlyFilteredBtn.innerText = rawFilter ? `Sadece Görünenleri Seç (${filtered.length})` : `Görünenleri Seç (${filtered.length})`;
+      }
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="p-5 text-xs text-slate-500 text-center">Filtreyle eşleşen transkript bulunamadı.</div>';
+        updateScopeSummaryUI();
+        return;
+      }
+
+      listEl.innerHTML = '';
+      const showChannelBadge = availableChannels.length > 1;
+
+      filtered.forEach(item => {
+        const isChecked = selectedTranscriptFiles.has(item.file);
+        const row = document.createElement('div');
+        row.className = `flex items-center justify-between gap-2 px-3 py-2 text-xs transition cursor-pointer select-none ${isChecked ? 'bg-indigo-950/40 hover:bg-indigo-950/60' : 'hover:bg-slate-800/50'}`;
+
+        const titleHtml = rawFilter ? highlightTerms(item.title, rawFilter) : escapeHtml(item.title);
+        const chBadge = showChannelBadge
+          ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-800 text-indigo-300 border border-slate-700 shrink-0">${escapeHtml(item.channel)}</span>`
+          : '';
+        const tsIcon = item.has_timestamps
+          ? `<span class="text-[10px] text-emerald-400/80 shrink-0" title="Zaman damgalı (Kesit çıkarılabilir)"><i class="fa-regular fa-clock"></i></span>`
+          : '';
+
+        row.innerHTML = `
+          <div class="flex items-center gap-2.5 flex-1 min-w-0">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} class="w-4 h-4 rounded text-indigo-600 bg-slate-900 border-slate-700 focus:ring-0 cursor-pointer shrink-0 pointer-events-none">
+            ${chBadge}
+            <span class="truncate ${isChecked ? 'text-white font-semibold' : 'text-slate-300'}">${titleHtml}</span>
+            ${tsIcon}
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" class="read-btn px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 text-[10px] transition" title="Transkripti Oku">
+              <i class="fa-regular fa-file-lines"></i> Oku
+            </button>
+          </div>
+        `;
+
+        row.addEventListener('click', (ev) => {
+          if (ev.target.closest('.read-btn')) return;
+          toggleTranscriptSelection(item.file, !selectedTranscriptFiles.has(item.file));
+        });
+
+        const readBtn = row.querySelector('.read-btn');
+        if (readBtn) {
+          readBtn.addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            openTranscriptByPath(item.file, item.title, item.link);
+          });
+        }
+
+        listEl.appendChild(row);
+      });
+
+      updateScopeSummaryUI();
+    }
+
+    function toggleTranscriptSelection(relFile, shouldSelect) {
+      if (shouldSelect) {
+        selectedTranscriptFiles.add(relFile);
+      } else {
+        selectedTranscriptFiles.delete(relFile);
+      }
+      // Kullanıcı manuel seçim yaptığında otomatik olarak 'selected' moduna geç
+      if (selectedTranscriptFiles.size > 0) {
+        searchScopeMode = 'selected';
+      }
+      isWordPoolLoaded = false;
+      renderScopeTranscriptList();
+    }
+
+    function selectFilteredScopeTranscripts(replaceExisting = true) {
+      const filtered = getScopeFilteredTranscripts();
+      if (replaceExisting) {
+        selectedTranscriptFiles.clear();
+      }
+      filtered.forEach(item => selectedTranscriptFiles.add(item.file));
+      if (selectedTranscriptFiles.size > 0) {
+        searchScopeMode = 'selected';
+      }
+      isWordPoolLoaded = false;
+      renderScopeTranscriptList();
+      showToast(`${filtered.length} transkript arama kapsamına ${replaceExisting ? 'seçildi' : 'eklendi'}.`, 'success');
+    }
+
+    function selectAllScopeTranscripts(selectAllFlag) {
+      if (selectAllFlag) {
+        availableTranscripts.forEach(item => selectedTranscriptFiles.add(item.file));
+        searchScopeMode = 'selected';
+        showToast(`Tüm transkriptler (${availableTranscripts.length}) seçildi.`, 'info');
+      } else {
+        selectedTranscriptFiles.clear();
+        showToast('Transkript seçimi temizlendi.', 'info');
+      }
+      isWordPoolLoaded = false;
+      renderScopeTranscriptList();
+    }
+
+    function setSearchScopeMode(mode, openDrawerIfEmpty = false) {
+      searchScopeMode = mode;
+      isWordPoolLoaded = false;
+      if (mode === 'selected') {
+        if (!isTranscriptsLoaded) {
+          loadAvailableTranscripts().then(() => {
+            if (openDrawerIfEmpty && selectedTranscriptFiles.size === 0) {
+              toggleScopeDrawer(true);
+            }
+            updateScopeSummaryUI();
+          });
+          return;
+        }
+        if (openDrawerIfEmpty && selectedTranscriptFiles.size === 0) {
+          toggleScopeDrawer(true);
+        }
+      }
+      updateScopeSummaryUI();
+      const q = document.getElementById('globalSearchInput')?.value.trim() || '';
+      if (q.length >= 2 && (mode === 'all' || selectedTranscriptFiles.size > 0)) {
+        runGlobalSearch();
+      }
+    }
+
+    function toggleScopeDrawer(forceState = null) {
+      const drawer = document.getElementById('transcriptScopeDrawer');
+      const chevron = document.getElementById('toggleScopeDrawerChevron');
+      if (!drawer) return;
+      const willOpen = forceState !== null ? forceState : drawer.classList.contains('hidden');
+      if (willOpen) {
+        drawer.classList.remove('hidden');
+        if (chevron) chevron.classList.add('rotate-180');
+        if (!isTranscriptsLoaded) loadAvailableTranscripts();
+      } else {
+        drawer.classList.add('hidden');
+        if (chevron) chevron.classList.remove('rotate-180');
+      }
+    }
+
+    function applyScopeAndFocusSearch() {
+      if (selectedTranscriptFiles.size > 0) {
+        searchScopeMode = 'selected';
+      }
+      updateScopeSummaryUI();
+      toggleScopeDrawer(false);
+      const inp = document.getElementById('globalSearchInput');
+      if (inp) {
+        inp.focus();
+        if (inp.value.trim().length >= 2) {
+          runGlobalSearch();
+        }
+      }
+    }
+
+    function isolateSearchToTranscript(relFile) {
+      selectedTranscriptFiles.clear();
+      selectedTranscriptFiles.add(relFile);
+      searchScopeMode = 'selected';
+      isWordPoolLoaded = false;
+      renderScopeTranscriptList();
+      updateScopeSummaryUI();
+      const q = document.getElementById('globalSearchInput')?.value.trim() || '';
+      if (q.length >= 2) {
+        runGlobalSearch();
+      }
+      showToast('Arama kapsamı sadece bu transkript olarak sınırlandı.', 'info');
+    }
+
+    function updateScopeSummaryUI() {
+      const totalCount = availableTranscripts.length;
+      const selCount = selectedTranscriptFiles.size;
+
+      const allBtn = document.getElementById('scopeModeAllBtn');
+      const selBtn = document.getElementById('scopeModeSelectedBtn');
+      const allBadge = document.getElementById('scopeAllCountBadge');
+      const selBadge = document.getElementById('scopeSelectedCountBadge');
+      const drawerBtnText = document.getElementById('toggleScopeDrawerText');
+      const drawerStatus = document.getElementById('scopeDrawerStatusText');
+      const summaryBar = document.getElementById('activeSelectionSummaryBar');
+      const chipsContainer = document.getElementById('activeSelectionChipsContainer');
+
+      if (allBadge) allBadge.innerText = totalCount;
+      if (selBadge) selBadge.innerText = selCount;
+
+      if (searchScopeMode === 'all') {
+        if (allBtn) allBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 bg-indigo-600 text-white shadow-sm';
+        if (selBtn) selBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-slate-400 hover:text-white';
+        if (drawerBtnText) drawerBtnText.innerText = 'Transkript Seç';
+        if (summaryBar) summaryBar.classList.add('hidden');
+      } else {
+        if (allBtn) allBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 text-slate-400 hover:text-white';
+        if (selBtn) selBtn.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition flex items-center gap-1.5 bg-amber-600 text-white shadow-sm';
+        if (drawerBtnText) drawerBtnText.innerText = `Seçili (${selCount}/${totalCount})`;
+        if (summaryBar) summaryBar.classList.remove('hidden');
+
+        if (chipsContainer) {
+          chipsContainer.innerHTML = '';
+          const headerSpan = document.createElement('span');
+          headerSpan.className = 'font-semibold text-amber-300 flex items-center gap-1.5 mr-1 shrink-0';
+          headerSpan.innerHTML = `<i class="fa-solid fa-bullseye"></i> ${selCount === 0 ? 'Hiçbir transkript seçilmedi!' : `Sadece ${selCount} transkriptte aranıyor:`}`;
+          chipsContainer.appendChild(headerSpan);
+
+          const selectedItems = availableTranscripts.filter(t => selectedTranscriptFiles.has(t.file));
+          const maxChips = 4;
+          selectedItems.slice(0, maxChips).forEach(item => {
+            const chip = document.createElement('span');
+            chip.className = 'inline-flex items-center gap-1.5 px-2 py-0.5 rounded-lg bg-slate-900/90 text-slate-200 border border-amber-500/30 max-w-[230px]';
+            chip.innerHTML = `<span class="truncate" title="${escapeHtml(item.title)}">${escapeHtml(item.title)}</span>`;
+            const rmBtn = document.createElement('button');
+            rmBtn.type = 'button';
+            rmBtn.className = 'text-slate-400 hover:text-rose-400 transition ml-0.5';
+            rmBtn.innerHTML = '<i class="fa-solid fa-xmark text-[10px]"></i>';
+            rmBtn.title = 'Seçimden çıkar';
+            rmBtn.onclick = () => {
+              selectedTranscriptFiles.delete(item.file);
+              isWordPoolLoaded = false;
+              renderScopeTranscriptList();
+              const q = document.getElementById('globalSearchInput')?.value.trim() || '';
+              if (q.length >= 2 && selectedTranscriptFiles.size > 0) runGlobalSearch();
+            };
+            chip.appendChild(rmBtn);
+            chipsContainer.appendChild(chip);
+          });
+
+          if (selectedItems.length > maxChips) {
+            const more = document.createElement('span');
+            more.className = 'px-2 py-0.5 rounded-lg bg-amber-500/20 text-amber-200 font-semibold text-[11px]';
+            more.innerText = `+${selectedItems.length - maxChips} diğer`;
+            chipsContainer.appendChild(more);
+          }
+        }
+      }
+
+      if (drawerStatus) {
+        drawerStatus.innerHTML = `Toplam <strong>${totalCount}</strong> transkriptten <strong class="text-amber-300">${selCount}</strong> tanesi seçili`;
+      }
+
+      updateWordPoolScopeBadge();
+    }
+
+    // 1. Sekmedeki (Kanal Tarama) tabloda işaretlenmiş videoları doğrudan 2. Sekmedeki aramaya aktar
+    async function searchInSelectedFromScanner() {
+      const selectedVideos = videos.filter(v => v.selected);
+      if (selectedVideos.length === 0) {
+        showToast('Lütfen önce tablodan arama yapmak istediğiniz videoları işaretleyin.', 'warning');
+        return;
+      }
+
+      const cachedSelected = selectedVideos.filter(v => (v.cached || v.status === 'cached' || v.status === 'success') && v.filename);
+      if (cachedSelected.length === 0) {
+        showToast('Seçtiğiniz videoların transkripti henüz indirilmemiş! Önce "Seçilenleri İndir" butonuna basın.', 'warning');
+        return;
+      }
+
+      await loadAvailableTranscripts(true);
+      selectedTranscriptFiles.clear();
+      cachedSelected.forEach(v => {
+        if (v.filename) {
+          selectedTranscriptFiles.add(v.filename.replace(/\\/g, '/'));
+        }
+      });
+      searchScopeMode = 'selected';
+      isWordPoolLoaded = false;
+      renderScopeTranscriptList();
+      switchMainTab('search');
+      updateScopeSummaryUI();
+
+      const skipped = selectedVideos.length - cachedSelected.length;
+      if (skipped > 0) {
+        showToast(`İndirilmiş ${cachedSelected.length} transkript arama kapsamına alındı (${skipped} indirilmemiş video atlandı).`, 'info');
+      } else {
+        showToast(`Seçili ${cachedSelected.length} transkript arama kapsamına alındı! Şimdi arama yapabilirsiniz.`, 'success');
+      }
+    }
+
+    // Herhangi bir transkript dosyasını doğrudan okuyucu modalında aç
+    async function openTranscriptByPath(relFile, fallbackTitle = 'Transkript', fallbackLink = '') {
+      try {
+        const res = await fetch('/api/transcript?file=' + encodeURIComponent(relFile));
+        const data = await res.json();
+        if (!data.success) throw new Error(data.error || 'Dosya okunamadı');
+
+        currentModalData = {
+          id: 'transcript',
+          title: fallbackTitle,
+          link: fallbackLink || '#',
+          filename: relFile,
+          transcript: data.text,
+          text_timestamped: data.has_timestamps ? data.text : '',
+          text_clean: data.has_timestamps ? '' : data.text
+        };
+        currentModalView = data.has_timestamps ? 'ts' : 'clean';
+        document.getElementById('modalTitle').innerText = fallbackTitle;
+        document.getElementById('modalLink').href = fallbackLink || '#';
+        document.getElementById('modalLinkText').innerText = fallbackLink || relFile;
+        document.getElementById('modalFileStatus').innerText = `Dosya: ${relFile}`;
+
+        switchModalView(currentModalView);
+        document.getElementById('modalSearchInput').value = document.getElementById('globalSearchInput')?.value.trim() || '';
+        if (document.getElementById('modalSearchInput').value) {
+          searchInModal();
+        }
+        document.getElementById('transcriptModal').classList.remove('hidden');
+      } catch (err) {
+        showToast('Transkript açılamadı: ' + err.message, 'error');
+      }
+    }
+
+    function updateWordPoolScopeBadge() {
+      const btn = document.getElementById('wordPoolScopeBadgeBtn');
+      const txt = document.getElementById('wordPoolScopeBadgeText');
+      if (!btn || !txt) return;
+
+      if (searchScopeMode === 'selected' && selectedTranscriptFiles.size > 0) {
+        btn.classList.remove('hidden');
+        if (wordPoolUseSelection) {
+          btn.className = 'px-3 py-2 rounded-xl text-xs font-semibold bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 border border-amber-500/30 transition flex items-center gap-1.5';
+          txt.innerText = `Sadece Seçili ${selectedTranscriptFiles.size} Transkript (Tümüne Geç)`;
+        } else {
+          btn.className = 'px-3 py-2 rounded-xl text-xs font-semibold bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition flex items-center gap-1.5';
+          txt.innerText = `Tüm Arşiv Gösteriliyor (Seçili ${selectedTranscriptFiles.size}'e Geç)`;
+        }
+      } else {
+        btn.classList.add('hidden');
+      }
+    }
+
+    function toggleWordPoolUseSelection() {
+      wordPoolUseSelection = !wordPoolUseSelection;
+      updateWordPoolScopeBadge();
+      loadWordPool(true);
+    }
+
     let allWordPoolData = [];
 
     async function loadWordPool(force = false) {
@@ -1383,10 +2170,21 @@
       const tagsContainer = document.getElementById('wordCloudTags');
       const statsEl = document.getElementById('wordPoolStats');
       tagsContainer.innerHTML = '<div class="text-xs text-slate-500 flex items-center gap-2"><i class="fa-solid fa-circle-notch animate-spin text-purple-400"></i> Kelime havuzu taranıyor...</div>';
+      updateWordPoolScopeBadge();
 
       try {
-        const query = currentChannelTitle ? ('?channel=' + encodeURIComponent(currentChannelTitle) + '&limit=0') : '?limit=0';
-        const res = await fetch('/api/word-pool' + query);
+        const useSelected = searchScopeMode === 'selected' && selectedTranscriptFiles.size > 0 && wordPoolUseSelection;
+        const channelFilter = document.getElementById('searchChannelSelect')?.value || currentChannelTitle || '';
+
+        const res = await fetch('/api/word-pool', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            channel: useSelected ? '' : channelFilter,
+            limit: 0,
+            files: useSelected ? Array.from(selectedTranscriptFiles) : null
+          })
+        });
         const data = await res.json();
 
         if (!data.success || !data.words || data.words.length === 0) {
@@ -1397,7 +2195,10 @@
 
         isWordPoolLoaded = true;
         allWordPoolData = data.words;
-        statsEl.innerText = `${data.words.length.toLocaleString()} anahtar kelime (${data.total_words.toLocaleString()} toplam kelime)`;
+        const scopeLabel = useSelected
+          ? `Seçili ${data.searched_files_count} transkriptte`
+          : `${data.searched_files_count} transkriptte`;
+        statsEl.innerText = `${scopeLabel} ${data.words.length.toLocaleString()} anahtar kelime (${data.total_words.toLocaleString()} toplam kelime)`;
         renderWordPoolTags(allWordPoolData);
 
       } catch (err) {
@@ -1430,7 +2231,7 @@
       displayList.forEach(w => {
         const btn = document.createElement('button');
         btn.onclick = () => searchKeyword(w.text);
-        
+
         let colorClass = 'text-xs text-slate-300 bg-slate-800/80 border-slate-700 hover:bg-slate-700 hover:text-white';
         if (w.weight >= 8) {
           colorClass = 'text-sm sm:text-base font-bold text-purple-300 bg-purple-500/20 border-purple-500/40 hover:bg-purple-500/35 hover:scale-105 shadow-sm shadow-purple-500/10';
@@ -1457,6 +2258,7 @@
     }
 
     function searchKeyword(keyword) {
+      switchMainTab('search');
       document.getElementById('globalSearchInput').value = keyword;
       runGlobalSearch();
       document.getElementById('globalSearchInput').scrollIntoView({ behavior: 'smooth', block: 'center' });
@@ -1508,9 +2310,16 @@
         return;
       }
 
+      if (searchScopeMode === 'selected' && selectedTranscriptFiles.size === 0) {
+        showToast('Belirli transkriptlerde arama modu açık ancak henüz hiçbir transkript seçmediniz!', 'warning');
+        toggleScopeDrawer(true);
+        return;
+      }
+
       const fuzzy = document.getElementById('fuzzySearchCheckbox')?.checked || false;
-      const threshold = document.getElementById('fuzzyThresholdSelect')?.value || '0.78';
-      const channel = currentChannelTitle || '';
+      const threshold = parseFloat(document.getElementById('fuzzyThresholdSelect')?.value || '0.78');
+      const channelDropdown = document.getElementById('searchChannelSelect')?.value || '';
+      const useSelected = searchScopeMode === 'selected';
 
       const btn = document.getElementById('globalSearchBtn');
       btn.disabled = true;
@@ -1519,16 +2328,32 @@
       container.innerHTML = '';
 
       try {
-        let url = `/api/search?q=${encodeURIComponent(query)}&fuzzy=${fuzzy ? '1' : '0'}&threshold=${threshold}&limit=0`;
-        if (channel) url += `&channel=${encodeURIComponent(channel)}`;
-
-        const res = await fetch(url);
+        const res = await fetch('/api/search', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            q: query,
+            fuzzy: fuzzy,
+            threshold: threshold,
+            channel: useSelected ? '' : channelDropdown,
+            limit: 0,
+            files: useSelected ? Array.from(selectedTranscriptFiles) : null
+          })
+        });
         const data = await res.json();
         if (!data.success) throw new Error(data.error || 'Arama başarısız');
 
+        const scopeInfoHtml = useSelected
+          ? `<span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[11px] font-semibold"><i class="fa-solid fa-filter mr-1"></i>Seçili ${data.searched_files_count} Transkript Tarandı</span>`
+          : `<span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700 text-[11px]"><i class="fa-solid fa-globe mr-1 text-indigo-400"></i>${data.searched_files_count} Transkript Tarandı</span>`;
+
         if (data.total_hits === 0) {
-          summary.innerHTML = `<span class="text-amber-400">"${escapeHtml(query)}"</span> için sonuç bulunamadı.` + 
-            (!fuzzy ? ' <button onclick="document.getElementById(\'fuzzySearchCheckbox\').checked=true; runGlobalSearch();" class="text-indigo-400 underline font-semibold ml-1">Benzerlik (Fuzzy) aramasıyla dene</button>' : '');
+          summary.innerHTML = `<div class="flex flex-wrap items-center gap-2">
+            <span><span class="text-amber-400">"${escapeHtml(query)}"</span> için sonuç bulunamadı.</span>
+            ${scopeInfoHtml}
+            ${!fuzzy ? '<button onclick="document.getElementById(\'fuzzySearchCheckbox\').checked=true; runGlobalSearch();" class="text-indigo-400 underline font-semibold">Benzerlik (Fuzzy) aramasıyla dene</button>' : ''}
+            ${useSelected ? '<button onclick="setSearchScopeMode(\'all\')" class="text-emerald-400 underline font-semibold">Tüm Transkriptlerde Ara</button>' : ''}
+          </div>`;
           document.getElementById('btnDownloadAllHits')?.classList.add('hidden');
           return;
         }
@@ -1547,24 +2372,25 @@
           : `<span class="px-2 py-0.5 rounded-full bg-slate-800 text-slate-400 border border-slate-700 text-[11px]">Tam Eşleşme</span>`;
 
         summary.innerHTML = `<div class="flex flex-wrap items-center gap-2">
-          <span><strong>${data.files.length}</strong> transkriptte toplam <strong class="text-indigo-400 font-bold">${data.total_hits}</strong> eşleşmenin tamamı listeleniyor.</span>
+          <span>Taranan <strong>${data.searched_files_count}</strong> transkriptin <strong>${data.files.length}</strong> tanesinde toplam <strong class="text-indigo-400 font-bold">${data.total_hits}</strong> eşleşme bulundu.</span>
+          ${scopeInfoHtml}
           ${modeBadge}
         </div>`;
 
-        data.files.forEach(f => {
+        data.files.forEach((f, fileIdx) => {
           const card = document.createElement('div');
           card.className = 'bg-slate-950/70 border border-slate-800 hover:border-slate-700 transition rounded-xl p-4 shadow-md';
-          
+
           const hitsHtml = f.hits.map(h => {
             const ts = h.timestamp
               ? (h.url
-                  ? `<a href="${escapeHtml(h.url)}" target="_blank" class="font-mono text-[11px] text-indigo-300 hover:text-white bg-indigo-500/10 hover:bg-indigo-500/30 border border-indigo-500/20 px-2 py-0.5 rounded shrink-0 transition" title="Videoyu bu dakikadan oynat">▶ ${escapeHtml(h.timestamp)}</a>`
-                  : `<span class="font-mono text-[11px] text-slate-400 shrink-0">${escapeHtml(h.timestamp)}</span>`)
+                ? `<a href="${escapeHtml(h.url)}" target="_blank" class="font-mono text-[11px] text-indigo-300 hover:text-white bg-indigo-500/10 hover:bg-indigo-500/30 border border-indigo-500/20 px-2 py-0.5 rounded shrink-0 transition" title="Videoyu bu dakikadan oynat">▶ ${escapeHtml(h.timestamp)}</a>`
+                : `<span class="font-mono text-[11px] text-slate-400 shrink-0">${escapeHtml(h.timestamp)}</span>`)
               : '';
 
             let fuzzyBadges = '';
             if (h.fuzzy_matches) {
-              fuzzyBadges = Object.entries(h.fuzzy_matches).map(([term, m]) => 
+              fuzzyBadges = Object.entries(h.fuzzy_matches).map(([term, m]) =>
                 `<span class="inline-flex items-center gap-1 font-mono text-[10px] bg-purple-500/20 text-purple-300 border border-purple-500/30 px-1.5 py-0.5 rounded ml-1.5" title="Aranan: ${escapeHtml(term)}, Eşleşen: ${escapeHtml(m.matched)}"><i class="fa-solid fa-bolt text-[9px]"></i>${escapeHtml(m.matched)} (%${Math.round(m.score * 100)})</span>`
               ).join('');
             }
@@ -1572,7 +2398,7 @@
             let clipBtn = '';
             if (h.timestamp && f.link) {
               clipBtn = `
-                <button onclick="downloadClipPrompt(this, '${escapeHtml(f.link)}', '${escapeHtml(h.timestamp)}', '${escapeHtml(f.title).replace(/'/g, "\\'")}', '${escapeHtml(f.channel || '').replace(/'/g, "\\'")}')" 
+                <button onclick="downloadClipFromHit(this, ${fileIdx}, '${escapeHtml(h.timestamp)}')" 
                   class="clip-btn px-2 py-0.5 rounded bg-rose-600/20 hover:bg-rose-600/40 text-rose-300 hover:text-white border border-rose-500/30 text-[11px] font-medium transition flex items-center gap-1 shrink-0 shadow-sm" 
                   title="Bu cümlenin geçtiği video kesitini (Örn: -10sn / +25sn) en yüksek çözünürlükte MP4 olarak indir">
                   <i class="fa-solid fa-scissors text-[10px]"></i>
@@ -1595,17 +2421,33 @@
             </li>`;
           }).join('');
 
-          const channelBadge = f.channel 
-            ? `<span class="text-[10px] px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 font-medium">${escapeHtml(f.channel)}</span>` 
+          const channelBadge = f.channel
+            ? `<span class="text-[10px] px-2 py-0.5 rounded bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 font-medium shrink-0">${escapeHtml(f.channel)}</span>`
             : '';
 
+          const showIsolateBtn = !(useSelected && selectedTranscriptFiles.size === 1 && selectedTranscriptFiles.has(f.file));
+
           card.innerHTML = `
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <div class="flex items-center gap-2 truncate">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex items-center gap-2 min-w-0 flex-1">
                 ${channelBadge}
-                <div class="text-sm font-semibold text-slate-100 truncate">${escapeHtml(f.title)}</div>
+                <div class="text-sm font-semibold text-slate-100 truncate" title="${escapeHtml(f.title)}">${escapeHtml(f.title)}</div>
               </div>
-              <span class="text-[11px] text-slate-400 shrink-0 font-mono bg-slate-900 px-2 py-0.5 rounded border border-slate-800">${f.hits.length} eşleşme</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" onclick="openSearchResultTranscript(${fileIdx})"
+                  class="px-2 py-0.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white border border-slate-700 text-[11px] transition flex items-center gap-1"
+                  title="Bu transkriptin tamamını oku">
+                  <i class="fa-regular fa-file-lines text-[10px]"></i> Oku
+                </button>
+                ${showIsolateBtn ? `
+                  <button type="button" onclick="isolateSearchResultTranscript(${fileIdx})"
+                    class="px-2 py-0.5 rounded bg-amber-500/10 hover:bg-amber-500/25 text-amber-300 border border-amber-500/25 text-[11px] transition flex items-center gap-1"
+                    title="Aramayı sadece bu transkript dosyasıyla sınırla">
+                    <i class="fa-solid fa-bullseye text-[10px]"></i> Sadece Bunda Ara
+                  </button>
+                ` : ''}
+                <span class="text-[11px] text-slate-400 font-mono bg-slate-900 px-2 py-0.5 rounded border border-slate-800">${f.hits.length} eşleşme</span>
+              </div>
             </div>
             ${f.link ? `<a href="${escapeHtml(f.link)}" target="_blank" class="text-[11px] text-slate-500 hover:text-indigo-400 flex items-center gap-1 truncate mb-2"><i class="fa-brands fa-youtube text-red-500"></i> ${escapeHtml(f.link)}</a>` : ''}
             <ul class="mt-2 space-y-1.5 border-t border-slate-800/60 pt-2">${hitsHtml}</ul>`;
@@ -1620,6 +2462,29 @@
         btn.innerHTML = `<i class="fa-solid fa-magnifying-glass"></i><span>Ara</span>`;
       }
     }
+
+    function openSearchResultTranscript(fileIdx) {
+      const f = currentSearchResultsList[fileIdx];
+      if (!f) return;
+      openTranscriptByPath(f.file, f.title, f.link || '');
+    }
+
+    function isolateSearchResultTranscript(fileIdx) {
+      const f = currentSearchResultsList[fileIdx];
+      if (!f) return;
+      isolateSearchToTranscript(f.file);
+    }
+
+    function downloadClipFromHit(btnElement, fileIdx, timestamp) {
+      const f = currentSearchResultsList[fileIdx];
+      if (!f || !f.link) return;
+      downloadClipPrompt(btnElement, f.link, timestamp, f.title, f.channel || 'Genel');
+    }
+
+    // Sayfa yüklendiğinde transkript sayısını hazırla
+    window.addEventListener('DOMContentLoaded', () => {
+      loadAvailableTranscripts();
+    });
 
     async function openClipsFolder() {
       try {
@@ -1803,7 +2668,7 @@
           return;
         }
 
-        statsEl.innerText = `Toplam ${allClipsData.length} video kesiti hazır (${allClipsData.reduce((acc, c) => acc + c.size_bytes, 0) / (1024*1024) | 0} MB)`;
+        statsEl.innerText = `Toplam ${allClipsData.length} video kesiti hazır (${allClipsData.reduce((acc, c) => acc + c.size_bytes, 0) / (1024 * 1024) | 0} MB)`;
         renderClipsGrid(allClipsData);
 
       } catch (err) {
@@ -1875,7 +2740,7 @@
       titleEl.innerText = title;
       player.src = url;
       container.classList.remove('hidden');
-      player.play().catch(() => {});
+      player.play().catch(() => { });
       container.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     }
 
@@ -1915,4 +2780,5 @@
     }
   </script>
 </body>
+
 </html>
